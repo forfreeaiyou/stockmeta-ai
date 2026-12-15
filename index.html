@@ -1,386 +1,1626 @@
-/* =========================================
-   STOCKMETA AI — NETFLIX INSPIRED UI
-   PREMIUM CINEMATIC RED & BLACK
-========================================= */
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+<title>StockMeta AI — Premium Edition</title>
+
+<style>
 :root {
-  --bg: #080808;
-  --panel: #171717;
-  --panel2: #222222;
-  --line: #333333;
-  --text: #ffffff;
-  --muted: #a3a3a3;
-  --purple: #e50914;
-  --pink: #ff313b;
-  --green: #46d369;
-  --red: #e50914;
-  --grad: linear-gradient(135deg,#e50914,#b00610);
-  --shadow: 0 15px 45px #0009;
+  --bg:#080808;
+  --panel:#171717;
+  --panel2:#222;
+  --line:#303030;
+  --text:#fff;
+  --muted:#aaa;
+  --red:#e50914;
+  --green:#46d369;
 }
+
+* {box-sizing:border-box}
 
 body {
-  background: #080808;
-  color: #fff;
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Inter,Arial,sans-serif;
 }
 
-/* NAVIGATION */
+button,input,select,textarea {font:inherit;color:inherit}
+button {cursor:pointer}
+button:disabled {opacity:.5;cursor:not-allowed}
 
 .top {
-  background: rgba(8,8,8,.94);
-  border-bottom: 1px solid #242424;
-  backdrop-filter: blur(20px);
-  padding: 15px max(4%,calc((100% - 1300px)/2));
+  position:sticky;
+  top:0;
+  z-index:30;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:14px 4%;
+  background:rgba(8,8,8,.96);
+  border-bottom:1px solid #292929;
+  backdrop-filter:blur(20px);
 }
 
 .logo {
-  font-size: 21px;
-  letter-spacing: -.7px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-size:21px;
+  font-weight:900;
 }
 
 .logo-mark {
-  background: #e50914;
-  border-radius: 5px;
-  box-shadow: none;
+  display:grid;
+  place-items:center;
+  width:38px;
+  height:38px;
+  background:var(--red);
+  border-radius:5px;
 }
 
-.logo small {
-  color: #e50914 !important;
-}
+.logo small {color:var(--red);font-size:10px}
 
-/* BUTTONS */
+.actions,.row {display:flex;gap:8px;align-items:center}
 
 .btn {
-  background: #222;
-  border: 1px solid #383838;
-  border-radius: 5px;
-  transition: .2s;
+  border:1px solid #383838;
+  background:#222;
+  padding:10px 14px;
+  border-radius:5px;
+  font-size:13px;
+  font-weight:700;
+  transition:.2s;
 }
 
-.btn:hover {
-  background: #333;
-  border-color: #777;
-  transform: translateY(-2px);
-}
+.btn:hover {background:#383838}
+.btn.primary {background:var(--red);border-color:var(--red)}
+.btn.primary:hover {background:#ff1824}
+.btn.danger {background:#391215;border-color:#74252b}
+.btn.success {background:#12351e;border-color:#246d50}
+.btn.small {padding:7px 10px;font-size:11px}
 
-.btn.primary {
-  background: #e50914;
-  border: none;
-  color: #fff;
-}
-
-.btn.primary:hover {
-  background: #f6121d;
-}
-
-.btn.danger {
-  background: #351010;
-  border-color: #752020;
-}
-
-/* CINEMATIC HERO */
+.wrap {width:min(94%,1300px);margin:auto}
 
 .hero {
-  position: relative;
-  overflow: hidden;
-  text-align: left;
-  padding: 95px 55px 75px;
-  margin: 20px 0 30px;
-  border-radius: 10px;
+  position:relative;
+  overflow:hidden;
+  margin:22px 0 30px;
+  padding:75px 55px;
+  min-height:350px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
   background:
-    linear-gradient(90deg,#080808 0%,rgba(8,8,8,.94) 35%,rgba(8,8,8,.30) 100%),
-    linear-gradient(0deg,#080808 0%,transparent 70%),
-    radial-gradient(circle at 80% 30%,#7a111b 0%,#25090d 35%,#101010 75%);
-  border: 1px solid #292929;
-  min-height: 350px;
+    linear-gradient(90deg,#080808 0%,rgba(8,8,8,.9) 45%,rgba(8,8,8,.3)),
+    linear-gradient(0deg,#080808,transparent),
+    radial-gradient(circle at 80% 35%,#7d1018,#27090d 45%,#101010);
+  border:1px solid #292929;
+  border-radius:8px;
 }
 
 .hero:after {
-  content: "STOCKMETA";
-  position: absolute;
-  right: 3%;
-  top: 50%;
-  transform: translateY(-50%);
-  font-size: clamp(45px,9vw,125px);
-  font-weight: 1000;
-  letter-spacing: -8px;
-  color: rgba(255,255,255,.035);
-  pointer-events: none;
+  content:"STOCKMETA";
+  position:absolute;
+  right:2%;
+  top:40%;
+  font-size:clamp(45px,10vw,125px);
+  font-weight:1000;
+  color:#ffffff09;
+  pointer-events:none;
 }
 
-.hero .pill {
-  background: #e5091420;
-  border: 1px solid #e5091455;
-  color: #ff626a;
-  border-radius: 3px;
+.pill {
+  width:max-content;
+  padding:7px 12px;
+  margin-bottom:15px;
+  background:#e5091420;
+  color:#ff6b72;
+  border:1px solid #e5091450;
+  font-size:11px;
+  letter-spacing:1px;
 }
 
 .hero h1 {
-  position: relative;
-  z-index: 2;
-  font-size: clamp(38px,5vw,65px);
-  max-width: 700px;
-  font-weight: 900;
-  letter-spacing: -2px;
+  position:relative;
+  z-index:2;
+  margin:0 0 15px;
+  font-size:clamp(38px,6vw,68px);
+  line-height:1.05;
+  font-weight:900;
+  letter-spacing:-2px;
 }
 
-.hero h1 span {
-  color: #e50914;
-  background: none;
-  -webkit-text-fill-color: #e50914;
-}
-
+.hero h1 span {color:var(--red)}
 .hero p {
-  position: relative;
-  z-index: 2;
-  margin: 0;
-  max-width: 580px;
-  color: #c4c4c4;
-  font-size: 15px;
+  position:relative;
+  z-index:2;
+  max-width:570px;
+  color:#ccc;
+  font-size:14px;
+  line-height:1.8;
 }
-
-/* UPLOAD AREA */
 
 .drop {
-  background: #151515;
-  border: 2px dashed #444;
-  border-radius: 7px;
-  padding: 45px 20px;
+  text-align:center;
+  padding:42px 20px;
+  margin-bottom:25px;
+  background:#151515;
+  border:2px dashed #444;
+  border-radius:7px;
+  transition:.2s;
 }
 
-.drop:hover,
-.drop.drag {
-  background: #201010;
-  border-color: #e50914;
+.drop:hover,.drop.drag {
+  background:#211010;
+  border-color:var(--red);
 }
 
-.drop h2 {
-  font-size: 22px;
-}
-
-.drop .icon {
-  color: #e50914;
-}
-
-/* NOTICE */
+.drop .icon {font-size:40px;color:var(--red)}
+.drop h2 {margin:10px 0}
+.drop p,.hint {color:var(--muted);font-size:12px}
 
 .notice {
-  background: #191919;
-  border: 1px solid #333;
-  border-left: 4px solid #e50914;
-  border-radius: 4px;
-  color: #ccc;
+  padding:13px;
+  margin-bottom:20px;
+  background:#191919;
+  border-left:4px solid var(--red);
+  font-size:12px;
+  color:#ccc;
+  line-height:1.7;
 }
-
-/* TOOLBAR */
 
 .toolbar {
-  padding: 20px 0;
-  border-bottom: 1px solid #292929;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  flex-wrap:wrap;
+  padding:15px 0;
+  border-bottom:1px solid #292929;
 }
 
-.counter {
-  font-size: 18px;
-}
+.counter {font-weight:800;font-size:17px}
+.sub {font-size:11px;color:var(--muted);margin-top:5px}
 
 .progress {
-  background: #292929;
-  height: 5px;
-  border-radius: 0;
+  height:5px;
+  background:#292929;
+  margin:12px 0 25px;
 }
 
-.progress > div {
-  background: #e50914;
+.progress div {
+  height:100%;
+  width:0;
+  background:var(--red);
+  transition:width .2s;
 }
-
-/* IMAGE CARDS */
 
 .grid {
-  grid-template-columns: repeat(
-    auto-fill,
-    minmax(min(100%,280px),1fr)
-  );
-  gap: 20px;
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));
+  gap:18px;
+  padding-bottom:80px;
 }
 
 .card {
-  background: #171717;
-  border: 1px solid #303030;
-  border-radius: 6px;
-  box-shadow: none;
-  transition: .25s;
+  min-width:0;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  background:#171717;
+  border:1px solid #303030;
+  border-radius:6px;
+  transition:.2s;
 }
 
 .card:hover {
-  transform: scale(1.025);
-  border-color: #e50914;
-  box-shadow: 0 12px 35px #000b;
-  z-index: 2;
+  transform:translateY(-3px);
+  border-color:var(--red);
+  box-shadow:0 12px 35px #0009;
 }
 
 .preview {
-  height: 205px;
-  background-color: #101010;
+  height:205px;
+  background:#101010;
+  display:grid;
+  place-items:center;
 }
 
 .preview img {
-  transition: transform .3s;
-}
-
-.card:hover .preview img {
-  transform: scale(1.04);
+  width:100%;
+  height:100%;
+  object-fit:contain;
 }
 
 .cardbody {
-  padding: 16px;
+  display:flex;
+  flex-direction:column;
+  flex:1;
+  gap:11px;
+  padding:15px;
 }
 
 .filename {
-  color: #ddd;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+  font-size:12px;
+  color:#bbb;
 }
 
 .status {
-  background: #252525;
-  border-radius: 4px;
+  padding:8px;
+  background:#252525;
+  border-radius:4px;
+  font-size:12px;
+  color:#bbb;
 }
 
-.status.loading {
-  background: #391014;
-  color: #ff858b;
-}
-
-.status.success {
-  background: #12351e;
-  color: #46d369;
-}
-
-.status.error {
-  background: #351010;
-  color: #ff7777;
-}
+.status.loading {color:#ff888e;background:#391014}
+.status.success {color:var(--green);background:#12351e}
+.status.error {color:#ff7777;background:#351010}
 
 .fieldlabel {
-  color: #e50914;
+  font-size:10px;
+  color:var(--red);
+  font-weight:800;
+  letter-spacing:1px;
+  margin-bottom:5px;
 }
 
+.value {
+  font-size:13px;
+  line-height:1.6;
+  overflow-wrap:anywhere;
+  white-space:pre-wrap;
+}
+
+.keywords {display:flex;flex-wrap:wrap;gap:5px}
 .keywords span {
-  background: #292929;
-  border: 1px solid #404040;
-  border-radius: 3px;
+  padding:4px 7px;
+  background:#292929;
+  border:1px solid #404040;
+  border-radius:3px;
+  font-size:10px;
+  color:#ddd;
 }
 
-/* SETTINGS DRAWER */
+.cardactions {display:flex;gap:7px;margin-top:auto}
+.cardactions .btn {flex:1;padding:8px 5px;font-size:11px}
+
+.empty {
+  text-align:center;
+  padding:60px 0;
+  color:#777;
+}
+
+.empty h3 {color:#ddd}
+
+footer {
+  padding:25px;
+  text-align:center;
+  border-top:1px solid #292929;
+  color:#777;
+  font-size:11px;
+}
+
+.overlay {
+  position:fixed;
+  inset:0;
+  z-index:60;
+  background:#000b;
+  display:none;
+}
+
+.overlay.on {display:block}
 
 .drawer {
-  background: #141414;
-  border-left: 1px solid #383838;
+  position:fixed;
+  z-index:70;
+  top:0;
+  right:0;
+  height:100%;
+  width:min(480px,100%);
+  display:flex;
+  flex-direction:column;
+  background:#141414;
+  border-left:1px solid #333;
+  transform:translateX(105%);
+  transition:.25s;
 }
 
-.drawerhead,
-.drawerfoot {
-  border-color: #333;
+.drawer.on {transform:none}
+
+.drawerhead,.drawerfoot {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:16px 20px;
+  border-bottom:1px solid #333;
 }
 
+.drawerfoot {border-top:1px solid #333;border-bottom:0}
+.drawerbody {padding:20px;overflow:auto;flex:1}
+
+.close {
+  border:0;
+  background:none;
+  font-size:25px;
+  color:#aaa;
+}
+
+.section {margin-bottom:25px}
 .section h3 {
-  color: #e50914;
+  color:var(--red);
+  font-size:11px;
+  letter-spacing:1px;
+  margin-bottom:15px;
 }
 
-.formrow input,
-.formrow select,
-.formrow textarea,
-.editform input,
-.editform textarea,
-.keyrow input {
-  background: #222;
-  border: 1px solid #404040;
-  border-radius: 5px;
+.formrow {margin-bottom:13px}
+.formrow label,.editform label {
+  display:block;
+  margin-bottom:6px;
+  font-size:12px;
+  color:#bbb;
 }
 
-.formrow input:focus,
-.formrow select:focus,
-.formrow textarea:focus,
-.editform input:focus,
+.formrow input,.formrow select,.formrow textarea,
+.editform input,.editform textarea,.keyrow input {
+  width:100%;
+  padding:10px;
+  background:#222;
+  border:1px solid #444;
+  border-radius:5px;
+  outline:none;
+}
+
+.formrow input:focus,.formrow select:focus,
+.formrow textarea:focus,.editform input:focus,
 .editform textarea:focus {
-  border-color: #e50914;
+  border-color:var(--red);
 }
 
-/* EDIT MODAL */
+.formrow textarea,.editform textarea {
+  min-height:90px;
+  resize:vertical;
+}
+
+.keyrow {display:flex;gap:6px;margin-bottom:8px}
+.keyrow input {flex:1;min-width:0}
+.keyrow button {width:42px}
+
+.two {display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.link {color:#ff737a;font-size:12px}
+
+.modal {
+  position:fixed;
+  inset:0;
+  z-index:90;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:15px;
+  background:#000d;
+}
+
+.modal.on {display:flex}
 
 .modalbox {
-  background: #171717;
-  border: 1px solid #444;
-  border-radius: 7px;
+  width:min(650px,100%);
+  max-height:92vh;
+  overflow:auto;
+  background:#171717;
+  border:1px solid #444;
+  border-radius:7px;
 }
 
 .modalhead {
-  border-color: #333;
+  padding:16px;
+  display:flex;
+  justify-content:space-between;
+  border-bottom:1px solid #333;
 }
 
-/* EMPTY STATE */
+.modalbody {padding:20px}
+.editform {margin-bottom:13px}
+.modalactions {display:flex;justify-content:flex-end;gap:8px}
 
-.empty {
-  color: #777;
+.toasts {
+  position:fixed;
+  z-index:120;
+  bottom:20px;
+  left:50%;
+  transform:translateX(-50%);
+  width:min(92%,450px);
 }
 
-.empty h3 {
-  color: #ddd;
+.toast {
+  background:#252525;
+  border:1px solid #555;
+  border-radius:5px;
+  padding:12px;
+  margin-top:7px;
+  font-size:13px;
 }
 
-/* FOOTER */
+.toast.error {border-color:#e50914}
+.toast.ok {border-color:#46d369}
 
-footer {
-  background: #080808;
-  border-top: 1px solid #292929;
-  color: #777;
+.support {
+  position:fixed;
+  bottom:18px;
+  right:18px;
+  z-index:20;
 }
-
-/* SUPPORT BUTTON */
 
 .support a {
-  background: #e50914;
-  border-radius: 5px;
+  background:var(--red);
+  padding:11px 15px;
+  border-radius:5px;
+  color:white;
+  text-decoration:none;
+  font-size:12px;
 }
-
-/* SCROLLBAR */
-
-::-webkit-scrollbar {
-  width: 8px;
-}
-
-::-webkit-scrollbar-track {
-  background: #080808;
-}
-
-::-webkit-scrollbar-thumb {
-  background: #444;
-  border-radius: 10px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #e50914;
-}
-
-/* MOBILE */
 
 @media(max-width:620px) {
-  .hero {
-    padding: 55px 22px;
-    min-height: 300px;
-  }
+  .top {padding:12px 3%}
+  .logo {font-size:15px}
+  .top .btn {padding:8px;font-size:11px}
+  .hero {padding:50px 22px;min-height:300px}
+  .hero h1 {font-size:40px}
+  .hero:after {font-size:50px}
+  .toolbar .row {width:100%;flex-wrap:wrap}
+  .toolbar .row .btn {flex:1}
+  .grid {grid-template-columns:1fr}
+}
+</style>
+</head>
 
-  .hero:after {
-    font-size: 55px;
-    letter-spacing: -4px;
-  }
+<body>
 
-  .hero h1 {
-    font-size: 39px;
-  }
+<header class="top">
+  <div class="logo">
+    <span class="logo-mark">S</span>
+    <span>StockMeta AI <small>PREMIUM</small></span>
+  </div>
+  <div class="actions">
+    <button class="btn" id="settingsBtn">⚙ Settings</button>
+    <button class="btn primary" id="uploadTop">＋ Upload</button>
+  </div>
+</header>
 
-  .card:hover {
-    transform: none;
-  }
+<main class="wrap">
 
-  .grid {
-    grid-template-columns: 1fr;
+<section class="hero">
+  <span class="pill">AI STOCK METADATA GENERATOR</span>
+  <h1>Create <span>Stock Metadata</span><br>in Seconds</h1>
+  <p>Generate professional stock titles, descriptions, keywords and categories with Gemini Vision. Your creative workflow, upgraded.</p>
+</section>
+
+<section class="drop" id="drop">
+  <div class="icon">▧</div>
+  <h2>Drop your images here</h2>
+  <p>PNG, JPG or WEBP · Up to 500 images · 25 MB each</p>
+  <button class="btn primary" id="chooseBtn">Choose Images</button>
+  <div class="hint">Images and generated metadata are stored locally in your browser.</div>
+</section>
+
+<input id="fileInput" type="file" accept="image/png,image/jpeg,image/webp" multiple hidden>
+
+<div class="notice">
+  🔐 API keys remain in memory for this browser session. Images and metadata are saved using IndexedDB.
+</div>
+
+<section class="toolbar">
+  <div>
+    <div class="counter" id="counter">0 / 500 images</div>
+    <div class="sub" id="summary">No images loaded</div>
+  </div>
+  <div class="row">
+    <button class="btn primary" id="generateAllBtn">✨ Generate Metadata</button>
+    <button class="btn danger" id="stopBtn" disabled>■ Stop</button>
+    <button class="btn" id="exportBtn">↓ CSV</button>
+    <button class="btn" id="clearBtn">Clear All</button>
+  </div>
+</section>
+
+<div class="progress"><div id="progressFill"></div></div>
+
+<section class="grid" id="grid"></section>
+
+<section class="empty" id="empty">
+  <div style="font-size:40px">▧</div>
+  <h3>No images yet</h3>
+  <p>Upload images to get started.</p>
+</section>
+
+</main>
+
+<footer>StockMeta AI · Premium Edition · 2026</footer>
+
+<div class="support">
+  <a href="https://wa.me/8801968696236" target="_blank" rel="noopener">Support</a>
+</div>
+
+<div class="overlay" id="overlay"></div>
+
+<aside class="drawer" id="drawer">
+  <div class="drawerhead">
+    <h2>Settings</h2>
+    <button class="close" id="closeSettings">×</button>
+  </div>
+
+  <div class="drawerbody">
+
+    <section class="section">
+      <h3>GOOGLE GEMINI API</h3>
+      <a class="link" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Create API Key ↗</a>
+
+      <p class="hint">Keys are kept in memory and cleared on reload. Never share your API key.</p>
+
+      <div id="keyList"></div>
+
+      <div class="two">
+        <button class="btn" id="addKeyBtn">＋ Add Key</button>
+        <button class="btn success" id="testKeyBtn">Test Vision</button>
+      </div>
+
+      <div class="formrow" style="margin-top:18px">
+        <label for="model">Gemini Model</label>
+        <input id="model" value="gemini-2.5-flash">
+        <div class="hint">Use a model enabled for your API key.</div>
+      </div>
+
+      <div class="hint" id="modelStatus">API not tested.</div>
+    </section>
+
+    <hr style="border-color:#333">
+
+    <section class="section">
+      <h3>STOCK METADATA</h3>
+
+      <div class="formrow">
+        <label for="site">Stock Site</label>
+        <select id="site">
+          <option>Adobe Stock</option>
+          <option>Shutterstock</option>
+          <option>Freepik</option>
+          <option>iStock</option>
+          <option>Other</option>
+        </select>
+      </div>
+
+      <div class="formrow">
+        <label for="titleStyle">Title Style</label>
+        <select id="titleStyle">
+          <option value="SEO">SEO Optimized</option>
+          <option value="Simple">Simple</option>
+          <option value="Descriptive">Descriptive</option>
+        </select>
+      </div>
+
+      <div class="formrow">
+        <label for="descriptionLength">Description Length</label>
+        <select id="descriptionLength">
+          <option>Short</option>
+          <option selected>Medium</option>
+          <option>Long</option>
+        </select>
+      </div>
+
+      <div class="formrow">
+        <label for="keywordCount">Keyword Count (5–50)</label>
+        <input id="keywordCount" type="number" min="5" max="50" value="35">
+      </div>
+
+      <div class="formrow">
+        <label for="parallel">Parallel Requests (1–8)</label>
+        <input id="parallel" type="number" min="1" max="8" value="1">
+        <div class="hint">Start with 1–2 requests to reduce quota errors.</div>
+      </div>
+
+      <div class="formrow">
+        <label for="custom">Custom Instructions</label>
+        <textarea id="custom" placeholder="Prioritize commercial stock keywords. Do not invent details."></textarea>
+      </div>
+
+      <div class="formrow">
+        <label for="timeout">Timeout (Seconds)</label>
+        <input id="timeout" type="number" min="20" max="180" value="75">
+      </div>
+
+      <div class="formrow">
+        <label for="maxImageSize">Maximum Image Dimension</label>
+        <select id="maxImageSize">
+          <option value="1024">1024 px</option>
+          <option value="1600" selected>1600 px</option>
+          <option value="2048">2048 px</option>
+          <option value="2560">2560 px</option>
+        </select>
+      </div>
+    </section>
+  </div>
+
+  <div class="drawerfoot">
+    <span class="hint">Settings saved locally</span>
+    <button class="btn primary" id="saveSettingsBtn">Save Settings</button>
+  </div>
+</aside>
+
+<div class="modal" id="editModal" role="dialog" aria-modal="true">
+  <div class="modalbox">
+    <div class="modalhead">
+      <strong>Edit Metadata</strong>
+      <button class="close" id="closeEdit">×</button>
+    </div>
+    <div class="modalbody">
+      <div class="editform">
+        <label for="editTitle">Title</label>
+        <input id="editTitle" maxlength="250">
+      </div>
+      <div class="editform">
+        <label for="editDescription">Description</label>
+        <textarea id="editDescription" maxlength="2500"></textarea>
+      </div>
+      <div class="editform">
+        <label for="editKeywords">Keywords (comma separated)</label>
+        <textarea id="editKeywords"></textarea>
+      </div>
+      <div class="editform">
+        <label for="editCategory">Category</label>
+        <input id="editCategory">
+      </div>
+      <div class="modalactions">
+        <button class="btn" id="cancelEdit">Cancel</button>
+        <button class="btn primary" id="saveEdit">Save Changes</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toasts" id="toasts"></div>
+
+<script>
+'use strict';
+
+/* STOCKMETA AI — COMPLETE BROWSER EDITION */
+
+const $ = id => document.getElementById(id);
+
+const DB_NAME = 'StockMetaAI_Premium';
+const DB_VERSION = 1;
+const STORE = 'images';
+
+const API_BASE =
+'https://generativelanguage.googleapis.com/v1beta/models/';
+
+const MAX_IMAGES = 500;
+const MAX_FILE_BYTES = 25 * 1024 * 1024;
+
+let images = [];
+let apiKeys = [];
+let keyCursor = 0;
+let dbPromise = null;
+let batchRunning = false;
+let stopRequested = false;
+let editingId = null;
+let activeControllers = new Set();
+
+const defaults = {
+  model:'gemini-2.5-flash',
+  site:'Adobe Stock',
+  titleStyle:'SEO',
+  descriptionLength:'Medium',
+  keywordCount:35,
+  parallel:1,
+  custom:'',
+  timeout:75,
+  maxImageSize:1600
+};
+
+let settings = {...defaults};
+
+function uid() {
+  return crypto.randomUUID ?
+    crypto.randomUUID() :
+    Date.now()+'-'+Math.random().toString(36).slice(2);
+}
+
+function toast(message,type='') {
+  const node = document.createElement('div');
+  node.className = 'toast '+type;
+  node.textContent = message;
+  $('toasts').appendChild(node);
+  setTimeout(()=>node.remove(),4500);
+}
+
+function openDB() {
+  if(dbPromise) return dbPromise;
+
+  dbPromise = new Promise((resolve,reject)=>{
+    const request = indexedDB.open(DB_NAME,DB_VERSION);
+
+    request.onupgradeneeded = ()=>{
+      const db = request.result;
+      if(!db.objectStoreNames.contains(STORE)) {
+        db.createObjectStore(STORE,{keyPath:'id'});
+      }
+    };
+
+    request.onsuccess = ()=>resolve(request.result);
+    request.onerror = ()=>reject(request.error);
+  });
+
+  return dbPromise;
+}
+
+async function dbOperation(mode,action) {
+  const db = await openDB();
+
+  return new Promise((resolve,reject)=>{
+    const tx = db.transaction(STORE,mode);
+    const store = tx.objectStore(STORE);
+
+    let result;
+
+    tx.oncomplete = ()=>resolve(result);
+    tx.onerror = ()=>reject(tx.error);
+    tx.onabort = ()=>reject(tx.error);
+
+    try {
+      const request = action(store);
+      if(request) {
+        request.onsuccess = ()=>result=request.result;
+        request.onerror = ()=>reject(request.error);
+      }
+    } catch(error) {
+      reject(error);
+    }
+  });
+}
+
+async function saveImage(item) {
+  await dbOperation('readwrite',store=>store.put(item));
+}
+
+async function deleteImage(id) {
+  await dbOperation('readwrite',store=>store.delete(id));
+}
+
+async function loadImages() {
+  try {
+    images = await dbOperation('readonly',store=>store.getAll());
+    renderAll();
+  } catch(error) {
+    toast('Database loading failed: '+error.message,'error');
   }
 }
+
+function loadSettings() {
+  try {
+    const saved = JSON.parse(localStorage.getItem('stockmeta_settings') || '{}');
+    settings = {...defaults,...saved};
+  } catch {
+    settings = {...defaults};
+  }
+
+  Object.entries(settings).forEach(([key,value])=>{
+    if($(key)) $(key).value = value;
+  });
+}
+
+function saveSettings() {
+  const fields = [
+    'model','site','titleStyle','descriptionLength',
+    'keywordCount','parallel','custom','timeout','maxImageSize'
+  ];
+
+  fields.forEach(key=>{
+    const el = $(key);
+    if(el) settings[key] = el.value;
+  });
+
+  settings.keywordCount = clamp(settings.keywordCount,5,50);
+  settings.parallel = clamp(settings.parallel,1,8);
+  settings.timeout = clamp(settings.timeout,20,180);
+  settings.maxImageSize = clamp(settings.maxImageSize,512,2560);
+
+  localStorage.setItem('stockmeta_settings',JSON.stringify(settings));
+
+  toast('Settings saved successfully.','ok');
+  closeDrawer();
+}
+
+function clamp(value,min,max) {
+  return Math.max(min,Math.min(max,Number(value)||min));
+}
+
+function openDrawer() {
+  $('drawer').classList.add('on');
+  $('overlay').classList.add('on');
+}
+
+function closeDrawer() {
+  $('drawer').classList.remove('on');
+  $('overlay').classList.remove('on');
+}
+
+function addKey(value='') {
+  const id = uid();
+  apiKeys.push({id,value});
+
+  renderKeys();
+}
+
+function renderKeys() {
+  const list = $('keyList');
+  list.replaceChildren();
+
+  apiKeys.forEach(key=>{
+    const row = document.createElement('div');
+    row.className = 'keyrow';
+
+    const input = document.createElement('input');
+    input.type = 'password';
+    input.placeholder = 'Enter Gemini API Key';
+    input.autocomplete = 'off';
+    input.value = key.value;
+
+    input.addEventListener('input',()=>{
+      key.value = input.value.trim();
+    });
+
+    const remove = document.createElement('button');
+    remove.className = 'btn danger';
+    remove.textContent = '×';
+
+    remove.onclick = ()=>{
+      apiKeys = apiKeys.filter(item=>item.id!==key.id);
+      renderKeys();
+    };
+
+    row.append(input,remove);
+    list.appendChild(row);
+  });
+}
+
+function getNextKey() {
+  const valid = apiKeys.filter(key=>key.value.trim());
+
+  if(!valid.length) {
+    throw new Error('Add a Gemini API key in Settings.');
+  }
+
+  const key = valid[keyCursor % valid.length];
+  keyCursor++;
+
+  return key.value.trim();
+}
+
+function updateStats() {
+  $('counter').textContent = images.length+' / '+MAX_IMAGES+' images';
+
+  const completed = images.filter(i=>i.status==='success').length;
+  const failed = images.filter(i=>i.status==='error').length;
+
+  $('summary').textContent =
+    completed+' completed · '+failed+' failed · '+(images.length-completed-failed)+' pending';
+
+  const progress = images.length ? completed/images.length*100 : 0;
+  $('progressFill').style.width = progress+'%';
+
+  $('empty').style.display = images.length ? 'none' : 'block';
+}
+
+function escapeHTML(value) {
+  return String(value ?? '').replace(/[&<>"']/g,char=>({
+    '&':'&amp;',
+    '<':'&lt;',
+    '>':'&gt;',
+    '"':'&quot;',
+    "'":'&#39;'
+  })[char]);
+}
+
+function renderCard(item) {
+  let card = document.querySelector(`[data-id="${item.id}"]`);
+
+  if(!card) {
+    card = document.createElement('article');
+    card.className = 'card';
+    card.dataset.id = item.id;
+  }
+
+  const metadata = item.metadata || {};
+
+  const preview = document.createElement('div');
+  preview.className = 'preview';
+
+  const img = document.createElement('img');
+  img.alt = item.name;
+  img.src = item.url;
+  preview.appendChild(img);
+
+  const body = document.createElement('div');
+  body.className = 'cardbody';
+
+  const filename = document.createElement('div');
+  filename.className = 'filename';
+  filename.textContent = item.name;
+
+  const status = document.createElement('div');
+  status.className = 'status '+item.status;
+  status.textContent = item.message || item.status || 'Waiting';
+
+  body.append(filename,status);
+
+  function field(label,value) {
+    const wrapper = document.createElement('div');
+
+    const heading = document.createElement('div');
+    heading.className = 'fieldlabel';
+    heading.textContent = label;
+
+    const content = document.createElement('div');
+    content.className = 'value';
+    content.textContent = value || 'Not generated yet';
+
+    wrapper.append(heading,content);
+    body.appendChild(wrapper);
+  }
+
+  field('TITLE',metadata.title);
+  field('DESCRIPTION',metadata.description);
+  field('CATEGORY',metadata.category);
+
+  const keywordBox = document.createElement('div');
+  const label = document.createElement('div');
+  label.className = 'fieldlabel';
+  label.textContent = 'KEYWORDS';
+
+  const tags = document.createElement('div');
+  tags.className = 'keywords';
+
+  (metadata.keywords || []).forEach(word=>{
+    const span = document.createElement('span');
+    span.textContent = word;
+    tags.appendChild(span);
+  });
+
+  keywordBox.append(label,tags);
+  body.appendChild(keywordBox);
+
+  const actions = document.createElement('div');
+  actions.className = 'cardactions';
+
+  const edit = document.createElement('button');
+  edit.className = 'btn';
+  edit.textContent = '✎ Edit';
+  edit.onclick = ()=>openEdit(item.id);
+
+  const retry = document.createElement('button');
+  retry.className = 'btn primary';
+  retry.textContent = '↻ Generate';
+  retry.disabled = batchRunning;
+  retry.onclick = ()=>generateOne(item);
+
+  const remove = document.createElement('button');
+  remove.className = 'btn danger';
+  remove.textContent = '×';
+  remove.onclick = ()=>removeOne(item.id);
+
+  actions.append(edit,retry,remove);
+  body.appendChild(actions);
+
+  card.replaceChildren(preview,body);
+
+  $('grid').appendChild(card);
+}
+
+function renderAll() {
+  $('grid').replaceChildren();
+
+  images.forEach(renderCard);
+  updateStats();
+}
+
+function refreshCard(item) {
+  renderCard(item);
+  updateStats();
+}
+
+async function processFiles(files) {
+  const allowed = [...files].filter(file=>
+    ['image/jpeg','image/png','image/webp'].includes(file.type)
+  );
+
+  if(!allowed.length) {
+    toast('Please select PNG, JPG or WEBP images.','error');
+    return;
+  }
+
+  const remaining = MAX_IMAGES-images.length;
+  const selected = allowed.slice(0,remaining);
+
+  if(allowed.length>remaining) {
+    toast('Only '+remaining+' additional images can be added.');
+  }
+
+  for(const file of selected) {
+    if(file.size>MAX_FILE_BYTES) {
+      toast(file.name+' exceeds 25 MB.','error');
+      continue;
+    }
+
+    const item = {
+      id:uid(),
+      name:file.name,
+      blob:file,
+      status:'pending',
+      message:'Waiting for generation',
+      metadata:null
+    };
+
+    item.url = URL.createObjectURL(file);
+
+    try {
+      await saveImage(item);
+      images.push(item);
+      renderCard(item);
+    } catch(error) {
+      URL.revokeObjectURL(item.url);
+      toast('Could not save '+file.name,'error');
+    }
+  }
+
+  updateStats();
+  $('fileInput').value='';
+}
+
+async function prepareImage(blob) {
+  const image = await createImageBitmap(blob);
+
+  const maxSize = Number(settings.maxImageSize);
+  const scale = Math.min(1,maxSize/Math.max(image.width,image.height));
+
+  const canvas = document.createElement('canvas');
+  canvas.width = Math.round(image.width*scale);
+  canvas.height = Math.round(image.height*scale);
+
+  const ctx = canvas.getContext('2d');
+  ctx.drawImage(image,0,0,canvas.width,canvas.height);
+
+  image.close();
+
+  const output = await new Promise(resolve=>
+    canvas.toBlob(resolve,'image/jpeg',0.85)
+  );
+
+  if(!output) throw new Error('Image processing failed.');
+
+  const buffer = await output.arrayBuffer();
+  const bytes = new Uint8Array(buffer);
+
+  let binary = '';
+  const chunk = 0x8000;
+
+  for(let i=0;i<bytes.length;i+=chunk) {
+    binary += String.fromCharCode(...bytes.subarray(i,i+chunk));
+  }
+
+  return {
+    mimeType:'image/jpeg',
+    data:btoa(binary)
+  };
+}
+
+function buildPrompt() {
+  return `
+You are an expert stock image metadata specialist.
+
+Stock platform: ${settings.site}
+Title style: ${settings.titleStyle}
+Description length: ${settings.descriptionLength}
+Required keyword count: ${settings.keywordCount}
+
+Custom instructions:
+${settings.custom || 'Create accurate commercial stock metadata.'}
+
+Analyze the supplied image carefully.
+
+Rules:
+1. Do not invent people, objects, locations or details.
+2. Create an accurate professional title.
+3. Create a useful stock description.
+4. Return exactly ${settings.keywordCount} relevant keywords.
+5. Put the most important keywords first.
+6. Avoid duplicate keywords.
+7. Choose a suitable stock category.
+
+Return ONLY valid JSON in this structure:
+{
+  "title": "Image title",
+  "description": "Image description",
+  "keywords": ["keyword1","keyword2"],
+  "category": "Category"
+}
+`;
+}
+
+function extractJSON(text) {
+  const cleaned = text
+    .replace(/```json/gi,'')
+    .replace(/```/g,'')
+    .trim();
+
+  const start = cleaned.indexOf('{');
+  const end = cleaned.lastIndexOf('}');
+
+  if(start<0 || end<0) {
+    throw new Error('AI returned invalid JSON.');
+  }
+
+  return JSON.parse(cleaned.slice(start,end+1));
+}
+
+async function requestGemini(item,signal) {
+  const image = await prepareImage(item.blob);
+
+  const model = String(settings.model).trim();
+
+  if(!model) throw new Error('Enter a Gemini model name.');
+
+  const payload = {
+    contents:[{
+      parts:[
+        {text:buildPrompt()},
+        {inline_data:{
+          mime_type:image.mimeType,
+          data:image.data
+        }}
+      ]
+    }],
+    generationConfig:{
+      temperature:0.25,
+      responseMimeType:'application/json'
+    }
+  };
+
+  const errors = [];
+
+  const attempts = Math.max(1,apiKeys.filter(k=>k.value.trim()).length);
+
+  for(let attempt=0;attempt<attempts;attempt++) {
+    if(signal.aborted) throw new DOMException('Stopped','AbortError');
+
+    const key = getNextKey();
+
+    try {
+      const response = await fetch(
+        API_BASE+encodeURIComponent(model)+':generateContent?key='+encodeURIComponent(key),
+        {
+          method:'POST',
+          headers:{'Content-Type':'application/json'},
+          body:JSON.stringify(payload),
+          signal
+        }
+      );
+
+      const data = await response.json().catch(()=>({}));
+
+      if(!response.ok) {
+        const message = data.error?.message || 'Gemini API error '+response.status;
+        errors.push(message);
+
+        if([400,403,404].includes(response.status)) {
+          throw new Error(message);
+        }
+
+        continue;
+      }
+
+      const text = data.candidates?.[0]?.content?.parts
+        ?.map(part=>part.text || '')
+        .join('');
+
+      if(!text) {
+        throw new Error('Gemini returned an empty response.');
+      }
+
+      const result = extractJSON(text);
+
+      if(!result.title || !Array.isArray(result.keywords)) {
+        throw new Error('Metadata response is incomplete.');
+      }
+
+      result.keywords = [...new Set(
+        result.keywords.map(word=>String(word).trim()).filter(Boolean)
+      )].slice(0,Number(settings.keywordCount));
+
+      return {
+        title:String(result.title).slice(0,250),
+        description:String(result.description || '').slice(0,2500),
+        keywords:result.keywords,
+        category:String(result.category || 'Other')
+      };
+
+    } catch(error) {
+      if(error.name==='AbortError') throw error;
+      if(error.message.includes('incomplete') ||
+         error.message.includes('empty response')) throw error;
+      errors.push(error.message);
+      if(errors.length>=attempts) break;
+    }
+  }
+
+  throw new Error(errors[errors.length-1] || 'Generation failed.');
+}
+
+async function generateOne(item) {
+  if(batchRunning) return;
+
+  const controller = new AbortController();
+  activeControllers.add(controller);
+
+  await generateItem(item,controller);
+  activeControllers.delete(controller);
+}
+
+async function generateItem(item,controller) {
+  item.status='loading';
+  item.message='Analyzing image...';
+  refreshCard(item);
+
+  let timeoutId;
+
+  try {
+    timeoutId = setTimeout(
+      ()=>controller.abort(),
+      Number(settings.timeout)*1000
+    );
+
+    const result = await requestGemini(item,controller.signal);
+
+    item.metadata=result;
+    item.status='success';
+    item.message='Metadata generated successfully';
+
+    await saveImage(item);
+    refreshCard(item);
+
+  } catch(error) {
+    item.status='error';
+    item.message=error.name==='AbortError'
+      ? 'Request stopped or timed out'
+      : error.message;
+
+    await saveImage(item).catch(()=>{});
+    refreshCard(item);
+
+  } finally {
+    clearTimeout(timeoutId);
+  }
+}
+
+async function generateBatch() {
+  if(batchRunning) return;
+
+  if(!apiKeys.some(key=>key.value.trim())) {
+    toast('Add your Gemini API key first.','error');
+    openDrawer();
+    return;
+  }
+
+  const pending = images.filter(item=>
+    item.status!=='success'
+  );
+
+  if(!pending.length) {
+    toast('All images have already been generated.');
+    return;
+  }
+
+  batchRunning=true;
+  stopRequested=false;
+  $('generateAllBtn').disabled=true;
+  $('stopBtn').disabled=false;
+
+  let index=0;
+
+  async function worker() {
+    while(index<pending.length && !stopRequested) {
+      const item=pending[index++];
+
+      if(stopRequested) break;
+
+      const controller=new AbortController();
+      activeControllers.add(controller);
+
+      await generateItem(item,controller);
+
+      activeControllers.delete(controller);
+    }
+  }
+
+  const count=clamp(settings.parallel,1,8);
+
+  try {
+    await Promise.all(
+      Array.from({length:Math.min(count,pending.length)},worker)
+    );
+  } finally {
+    batchRunning=false;
+    activeControllers.clear();
+
+    $('generateAllBtn').disabled=false;
+    $('stopBtn').disabled=true;
+
+    updateStats();
+
+    toast(
+      stopRequested
+      ? 'Generation stopped.'
+      : 'Batch generation completed.',
+      'ok'
+    );
+  }
+}
+
+function stopGeneration() {
+  stopRequested=true;
+
+  activeControllers.forEach(controller=>controller.abort());
+
+  toast('Stopping active requests...');
+}
+
+async function removeOne(id) {
+  const item=images.find(i=>i.id===id);
+  if(!item) return;
+
+  if(batchRunning) {
+    toast('Stop batch generation before removing images.','error');
+    return;
+  }
+
+  await deleteImage(id);
+
+  if(item.url) URL.revokeObjectURL(item.url);
+
+  images=images.filter(i=>i.id!==id);
+  renderAll();
+}
+
+async function clearAll() {
+  if(batchRunning) {
+    toast('Stop generation before clearing images.','error');
+    return;
+  }
+
+  if(!images.length) return;
+
+  if(!confirm('Delete all images and generated metadata?')) return;
+
+  for(const item of images) {
+    if(item.url) URL.revokeObjectURL(item.url);
+  }
+
+  await dbOperation('readwrite',store=>store.clear());
+
+  images=[];
+  renderAll();
+
+  toast('All images cleared.','ok');
+}
+
+function openEdit(id) {
+  const item=images.find(i=>i.id===id);
+  if(!item) return;
+
+  editingId=id;
+
+  const m=item.metadata || {};
+
+  $('editTitle').value=m.title || '';
+  $('editDescription').value=m.description || '';
+  $('editKeywords').value=(m.keywords || []).join(', ');
+  $('editCategory').value=m.category || '';
+
+  $('editModal').classList.add('on');
+}
+
+function closeEdit() {
+  $('editModal').classList.remove('on');
+  editingId=null;
+}
+
+async function saveEdit() {
+  const item=images.find(i=>i.id===editingId);
+  if(!item) return;
+
+  item.metadata={
+    title:$('editTitle').value.trim(),
+    description:$('editDescription').value.trim(),
+    keywords:[...new Set(
+      $('editKeywords').value.split(',')
+      .map(x=>x.trim())
+      .filter(Boolean)
+    )],
+    category:$('editCategory').value.trim()
+  };
+
+  item.status='success';
+  item.message='Metadata edited manually';
+
+  await saveImage(item);
+  refreshCard(item);
+  closeEdit();
+
+  toast('Metadata updated.','ok');
+}
+
+function csvEscape(value) {
+  return '"'+String(value??'').replace(/"/g,'""')+'"';
+}
+
+function exportCSV() {
+  const completed=images.filter(i=>i.metadata);
+
+  if(!completed.length) {
+    toast('No metadata available to export.','error');
+    return;
+  }
+
+  const headers=[
+    'Filename','Title','Description','Keywords','Category'
+  ];
+
+  const rows=[headers,...completed.map(item=>[
+    item.name,
+    item.metadata.title,
+    item.metadata.description,
+    (item.metadata.keywords||[]).join(', '),
+    item.metadata.category
+  ])];
+
+  const csv='\uFEFF'+rows.map(row=>
+    row.map(csvEscape).join(',')
+  ).join('\r\n');
+
+  const blob=new Blob([csv],{
+    type:'text/csv;charset=utf-8;'
+  });
+
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+
+  a.href=url;
+  a.download='StockMeta_AI_Metadata.csv';
+  a.click();
+
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+
+  toast('CSV exported successfully.','ok');
+}
+
+async function testVision() {
+  $('modelStatus').textContent='Testing Gemini API...';
+
+  try {
+    const key=getNextKey();
+
+    const response=await fetch(
+      API_BASE+encodeURIComponent(settings.model)+':generateContent?key='+encodeURIComponent(key),
+      {
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({
+          contents:[{parts:[{text:'Reply with the word OK.'}]}]
+        })
+      }
+    );
+
+    const data=await response.json();
+
+    if(!response.ok) {
+      throw new Error(data.error?.message || 'API test failed.');
+    }
+
+    $('modelStatus').textContent='✓ Gemini API connected successfully.';
+    toast('Gemini API connection successful.','ok');
+
+  } catch(error) {
+    $('modelStatus').textContent='Error: '+error.message;
+    toast(error.message,'error');
+  }
+}
+
+/* EVENT HANDLERS */
+
+$('settingsBtn').onclick=openDrawer;
+$('closeSettings').onclick=closeDrawer;
+$('overlay').onclick=closeDrawer;
+
+$('saveSettingsBtn').onclick=saveSettings;
+
+$('addKeyBtn').onclick=()=>addKey();
+
+$('testKeyBtn').onclick=testVision;
+
+$('chooseBtn').onclick=()=> $('fileInput').click();
+$('uploadTop').onclick=()=> $('fileInput').click();
+
+$('drop').onclick=event=>{
+  if(event.target.closest('button')) return;
+  $('fileInput').click();
+};
+
+$('drop').onkeydown=event=>{
+  if(event.key==='Enter' || event.key===' ') {
+    event.preventDefault();
+    $('fileInput').click();
+  }
+};
+
+$('drop').setAttribute('tabindex','0');
+$('drop').setAttribute('role','button');
+
+$('fileInput').onchange=event=>{
+  processFiles(event.target.files);
+};
+
+$('drop').ondragover=event=>{
+  event.preventDefault();
+  $('drop').classList.add('drag');
+};
+
+$('drop').ondragleave=()=>{
+  $('drop').classList.remove('drag');
+};
+
+$('drop').ondrop=event=>{
+  event.preventDefault();
+  $('drop').classList.remove('drag');
+  processFiles(event.dataTransfer.files);
+};
+
+$('generateAllBtn').onclick=generateBatch;
+$('stopBtn').onclick=stopGeneration;
+$('exportBtn').onclick=exportCSV;
+$('clearBtn').onclick=clearAll;
+
+$('closeEdit').onclick=closeEdit;
+$('cancelEdit').onclick=closeEdit;
+$('saveEdit').onclick=saveEdit;
+
+$('editModal').onclick=event=>{
+  if(event.target===$('editModal')) closeEdit();
+};
+
+document.addEventListener('keydown',event=>{
+  if(event.key==='Escape') {
+    closeEdit();
+    closeDrawer();
+  }
+});
+
+/* INITIALIZATION */
+
+async function initialize() {
+  loadSettings();
+  addKey();
+  await loadImages();
+
+  toast('StockMeta AI is ready.','ok');
+}
+
+initialize();
+
+</script>
+</body>
+</html>
