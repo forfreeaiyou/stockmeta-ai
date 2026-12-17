@@ -5,730 +5,167 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#090909">
 <title>STOCKMETA AI — Studio</title>
-
+<script src="https://accounts.google.com/gsi/client" async defer></script>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
-
-:root {
-  --bg:#090909;
-  --surface:#111;
-  --card:#171717;
-  --card2:#202020;
-  --border:#303030;
-  --text:#fff;
-  --muted:#929292;
-  --red:#e50914;
-  --red2:#ff303b;
-  --green:#38c879;
-  --yellow:#e5ae43;
-  --radius:9px;
-}
-
+:root{--bg:#090909;--surface:#111;--card:#171717;--card2:#202020;--border:#303030;--text:#fff;--muted:#929292;--red:#e50914;--red2:#ff303b;--green:#38c879;--yellow:#e5ae43;--radius:9px}
 *{box-sizing:border-box}
-
-body {
-  margin:0;
-  background:var(--bg);
-  color:var(--text);
-  font-family:Inter,Arial,sans-serif;
-  font-size:14px;
-}
-
-button,input,textarea,select {font:inherit}
-button {cursor:pointer;color:inherit}
-button:disabled {opacity:.4;cursor:not-allowed}
-a {color:inherit;text-decoration:none}
-
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif;font-size:14px}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer;color:inherit}
+button:disabled{opacity:.4;cursor:not-allowed}
+a{color:inherit;text-decoration:none}
 ::-webkit-scrollbar{width:7px}
 ::-webkit-scrollbar-thumb{background:#444;border-radius:10px}
 ::-webkit-scrollbar-track{background:#090909}
-
-.app {min-height:100vh}
-
-/* HEADER */
-
-.header {
-  height:72px;
-  position:sticky;
-  top:0;
-  z-index:30;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  padding:0 4%;
-  background:rgba(9,9,9,.94);
-  border-bottom:1px solid #252525;
-  backdrop-filter:blur(20px);
-}
-
-.brand {
-  display:flex;
-  align-items:center;
-  gap:11px;
-  font-size:19px;
-  font-weight:900;
-  letter-spacing:-.7px;
-}
-
-.brand-icon {
-  width:38px;
-  height:38px;
-  display:grid;
-  place-items:center;
-  background:var(--red);
-  border-radius:6px;
-  font-size:22px;
-  box-shadow:0 4px 20px #e5091440;
-}
-
-.brand-name span {color:var(--red)}
-.brand-name small {
-  display:block;
-  font-size:8px;
-  color:#777;
-  letter-spacing:3px;
-  margin-top:3px;
-}
-
-.header-right {
-  display:flex;
-  align-items:center;
-  gap:10px;
-}
-
-.connection {
-  display:flex;
-  align-items:center;
-  gap:7px;
-  font-size:11px;
-  color:#999;
-  margin-right:12px;
-}
-
-.dot {
-  width:7px;
-  height:7px;
-  background:#777;
-  border-radius:50%;
-}
-
-.dot.online {background:var(--green)}
-
-/* BUTTONS */
-
-.btn {
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  gap:7px;
-  border:1px solid #393939;
-  background:#202020;
-  border-radius:6px;
-  padding:10px 14px;
-  font-size:12px;
-  font-weight:700;
-  transition:.2s;
-}
-
-.btn:hover {background:#303030;border-color:#555}
-.btn.red {background:var(--red);border-color:var(--red)}
-.btn.red:hover {background:#f21a24}
-.btn.green {background:#153321;border-color:#285d3a}
-.btn.danger {background:#351316;border-color:#69262b}
-.btn.ghost {background:transparent}
-.btn.sm {padding:7px 10px;font-size:11px}
-.btn.icon {width:38px;height:38px;padding:0;font-size:16px}
-
-/* MAIN */
-
-.main {
-  width:min(1450px,94%);
-  margin:auto;
-}
-
-/* HERO */
-
-.hero {
-  min-height:365px;
-  position:relative;
-  overflow:hidden;
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
-  padding:60px;
-  margin:24px 0 30px;
-  border:1px solid #292929;
-  border-radius:11px;
-  background:
-    linear-gradient(90deg,#090909 0%,rgba(9,9,9,.93) 38%,rgba(9,9,9,.35) 100%),
-    linear-gradient(0deg,#090909 0%,transparent 65%),
-    radial-gradient(circle at 80% 40%,#751019,#26090d 38%,#101010 80%);
-}
-
-.hero:after {
-  content:"STOCKMETA";
-  position:absolute;
-  right:-20px;
-  top:35%;
-  font-size:clamp(55px,11vw,150px);
-  font-weight:900;
-  letter-spacing:-10px;
-  color:#ffffff08;
-  pointer-events:none;
-}
-
-.hero-content {position:relative;z-index:2}
-
-.eyebrow {
-  color:#ff6870;
-  font-size:10px;
-  font-weight:800;
-  letter-spacing:3px;
-}
-
-.hero h1 {
-  max-width:700px;
-  font-size:clamp(40px,6vw,74px);
-  line-height:1.04;
-  letter-spacing:-3px;
-  margin:20px 0;
-}
-
-.hero h1 span {color:var(--red)}
-
-.hero p {
-  max-width:570px;
-  color:#bdbdbd;
-  font-size:14px;
-  line-height:1.9;
-}
-
-.hero-actions {display:flex;gap:10px;margin-top:25px}
-
-/* STATISTICS */
-
-.stats {
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:13px;
-  margin-bottom:28px;
-}
-
-.stat {
-  background:linear-gradient(135deg,#191919,#111);
-  border:1px solid #2b2b2b;
-  padding:19px;
-  border-radius:8px;
-}
-
-.stat-top {
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  color:#999;
-  font-size:11px;
-}
-
-.stat-icon {font-size:19px;color:var(--red)}
-.stat-number {font-size:28px;font-weight:900;margin-top:13px}
-.stat-note {font-size:10px;color:#777;margin-top:5px}
-
-/* UPLOAD */
-
-.upload {
-  border:2px dashed #3d3d3d;
-  background:#131313;
-  border-radius:9px;
-  text-align:center;
-  padding:36px 20px;
-  margin-bottom:28px;
-  transition:.2s;
-}
-
-.upload.drag,.upload:hover {
-  border-color:var(--red);
-  background:#1b1011;
-}
-
-.upload-icon {
-  font-size:38px;
-  color:var(--red);
-  margin-bottom:10px;
-}
-
-.upload h2 {font-size:19px;margin:8px}
-.upload p {color:#888;font-size:12px}
-
-/* WORKSPACE */
-
-.workspace-head {
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  flex-wrap:wrap;
-  gap:14px;
-  padding:17px 0;
-  border-bottom:1px solid #292929;
-}
-
-.workspace-title {
-  font-size:19px;
-  font-weight:800;
-}
-
-.workspace-sub {
-  color:#888;
-  font-size:11px;
-  margin-top:5px;
-}
-
-.toolbar {
-  display:flex;
-  gap:8px;
-  flex-wrap:wrap;
-  margin:17px 0;
-}
-
-.search {
-  min-width:180px;
-  flex:1;
-  background:#191919;
-  border:1px solid #383838;
-  border-radius:6px;
-  padding:10px 12px;
-  color:white;
-  outline:none;
-}
-
-.search:focus {border-color:var(--red)}
-
-.select {
-  background:#191919;
-  border:1px solid #383838;
-  border-radius:6px;
-  padding:10px;
-  color:white;
-}
-
-.progress-wrap {
-  margin:15px 0 22px;
-}
-
-.progress-label {
-  display:flex;
-  justify-content:space-between;
-  font-size:10px;
-  color:#999;
-  margin-bottom:8px;
-}
-
-.progress {
-  height:5px;
-  background:#282828;
-  border-radius:5px;
-  overflow:hidden;
-}
-
-.progress-fill {
-  width:0;
-  height:100%;
-  background:var(--red);
-  transition:width .25s;
-}
-
-/* GALLERY */
-
-.gallery {
-  display:grid;
-  grid-template-columns:repeat(auto-fill,minmax(255px,1fr));
-  gap:17px;
-  padding-bottom:65px;
-}
-
-.image-card {
-  background:#171717;
-  border:1px solid #303030;
-  border-radius:8px;
-  overflow:hidden;
-  min-width:0;
-  transition:.2s;
-}
-
-.image-card:hover {
-  border-color:#a52a30;
-  transform:translateY(-3px);
-  box-shadow:0 12px 30px #0008;
-}
-
-.thumb {
-  height:190px;
-  position:relative;
-  display:grid;
-  place-items:center;
-  background:#101010;
-}
-
-.thumb img {
-  width:100%;
-  height:100%;
-  object-fit:contain;
-}
-
-.image-number {
-  position:absolute;
-  left:10px;
-  top:10px;
-  padding:5px 8px;
-  background:#000a;
-  border-radius:4px;
-  font-size:10px;
-}
-
-.card-content {
-  padding:13px;
-  display:flex;
-  flex-direction:column;
-  gap:11px;
-}
-
-.filename {
-  font-size:11px;
-  color:#aaa;
-  overflow:hidden;
-  white-space:nowrap;
-  text-overflow:ellipsis;
-}
-
-.status {
-  padding:7px 9px;
-  border-radius:4px;
-  font-size:10px;
-  background:#252525;
-  color:#aaa;
-}
-
-.status.success {background:#12351f;color:#52d68c}
-.status.error {background:#391316;color:#ff7379}
-.status.loading {background:#3a2511;color:#e8b65b}
-
-.meta-block {min-width:0}
-.meta-label {
-  font-size:9px;
-  color:#f05b63;
-  font-weight:800;
-  letter-spacing:1.3px;
-  margin-bottom:5px;
-}
-
-.meta-value {
-  font-size:12px;
-  line-height:1.6;
-  color:#ddd;
-  overflow-wrap:anywhere;
-  white-space:pre-wrap;
-}
-
-.keyword-list {display:flex;flex-wrap:wrap;gap:5px}
-
-.keyword {
-  padding:4px 6px;
-  background:#292929;
-  border:1px solid #393939;
-  border-radius:3px;
-  color:#ccc;
-  font-size:9px;
-}
-
-.card-buttons {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:6px;
-  margin-top:4px;
-}
-
-.card-buttons .btn {
-  padding:8px 3px;
-  font-size:10px;
-}
-
-.empty {
-  text-align:center;
-  padding:65px 15px;
-  color:#777;
-}
-
-.empty-icon {font-size:45px;color:#444}
-.empty h3 {color:#ddd}
-
-/* SETTINGS DRAWER */
-
-.overlay {
-  position:fixed;
-  inset:0;
-  background:#000b;
-  z-index:50;
-  display:none;
-}
-
-.overlay.show {display:block}
-
-.drawer {
-  position:fixed;
-  top:0;
-  right:0;
-  bottom:0;
-  z-index:51;
-  width:min(490px,100%);
-  background:#141414;
-  border-left:1px solid #383838;
-  display:flex;
-  flex-direction:column;
-  transform:translateX(105%);
-  transition:.25s;
-}
-
-.drawer.show {transform:translateX(0)}
-
-.drawer-head,.drawer-foot {
-  padding:17px 20px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  border-bottom:1px solid #303030;
-}
-
-.drawer-foot {border-top:1px solid #303030;border-bottom:0}
-
-.drawer-body {padding:20px;overflow:auto;flex:1}
-
-.section {margin-bottom:28px}
-
-.section h3 {
-  color:#f05b63;
-  font-size:11px;
-  letter-spacing:2px;
-  margin-bottom:17px;
-}
-
-.form-row {margin-bottom:14px}
-
-.form-row label,.edit-row label {
-  display:block;
-  color:#aaa;
-  font-size:11px;
-  margin-bottom:7px;
-}
-
-.control {
-  width:100%;
-  background:#222;
-  border:1px solid #3d3d3d;
-  padding:11px;
-  color:white;
-  border-radius:5px;
-  outline:none;
-}
-
-.control:focus {border-color:var(--red)}
-textarea.control {resize:vertical;min-height:80px}
-
-.hint {font-size:10px;color:#777;line-height:1.7;margin-top:6px}
-
-.key-row {display:flex;gap:7px;margin-bottom:9px}
-.key-row input {flex:1;min-width:0}
-.key-row button {width:40px}
-
-.two-cols {display:grid;grid-template-columns:1fr 1fr;gap:10px}
-
-/* EDIT MODAL */
-
-.modal {
-  position:fixed;
-  inset:0;
-  z-index:80;
-  display:none;
-  align-items:center;
-  justify-content:center;
-  padding:15px;
-  background:#000d;
-}
-
-.modal.show {display:flex}
-
-.modal-box {
-  width:min(650px,100%);
-  max-height:92vh;
-  overflow:auto;
-  background:#181818;
-  border:1px solid #444;
-  border-radius:9px;
-}
-
-.modal-head {
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  padding:17px 20px;
-  border-bottom:1px solid #333;
-}
-
-.modal-body {padding:20px}
-.edit-row {margin-bottom:15px}
-.modal-foot {
-  display:flex;
-  justify-content:flex-end;
-  gap:8px;
-  padding-top:15px;
-}
-
-.close {
-  background:none;
-  border:0;
-  font-size:25px;
-  color:#999;
-}
-
-/* TOAST */
-
-.toast-area {
-  position:fixed;
-  z-index:100;
-  right:20px;
-  bottom:20px;
-  width:min(350px,calc(100% - 40px));
-}
-
-.toast {
-  background:#242424;
-  border:1px solid #444;
-  padding:13px;
-  border-radius:6px;
-  margin-top:8px;
-  font-size:12px;
-  box-shadow:0 5px 20px #0008;
-}
-
-.toast.ok {border-left:3px solid var(--green)}
-.toast.error {border-left:3px solid var(--red)}
-
-/* FOOTER */
-
-.footer {
-  padding:25px;
-  text-align:center;
-  color:#666;
-  border-top:1px solid #292929;
-  font-size:10px;
-}
-
-@media(max-width:800px) {
-  .stats {grid-template-columns:repeat(2,1fr)}
-  .hero {padding:40px 27px}
-}
-
-@media(max-width:550px) {
-  .header {height:62px;padding:0 3%}
-  .brand {font-size:14px}
-  .brand-icon {width:32px;height:32px}
-  .connection {display:none}
-  .header-right .btn {padding:8px;font-size:10px}
-  .main {width:94%}
-  .hero {min-height:300px;padding:35px 22px}
-  .hero h1 {font-size:42px}
-  .hero:after {font-size:55px;letter-spacing:-4px}
-  .stats {gap:8px}
-  .stat {padding:13px}
-  .stat-number {font-size:23px}
-  .gallery {grid-template-columns:1fr}
-  .toolbar>* {min-width:0}
-  .workspace-head {align-items:flex-start}
-}
+.app{min-height:100vh}
+.header{height:72px;position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;padding:0 4%;background:rgba(9,9,9,.94);border-bottom:1px solid #252525;backdrop-filter:blur(20px)}
+.brand{display:flex;align-items:center;gap:11px;font-size:19px;font-weight:900;letter-spacing:-.7px}
+.brand-icon{width:38px;height:38px;display:grid;place-items:center;background:var(--red);border-radius:6px;font-size:22px;box-shadow:0 4px 20px #e5091440}
+.brand-name span{color:var(--red)}
+.brand-name small{display:block;font-size:8px;color:#777;letter-spacing:3px;margin-top:3px}
+.header-right{display:flex;align-items:center;gap:10px}
+.connection{display:flex;align-items:center;gap:7px;font-size:11px;color:#999;margin-right:12px}
+.dot{width:7px;height:7px;background:#777;border-radius:50%}
+.dot.online{background:var(--green)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid #393939;background:#202020;border-radius:6px;padding:10px 14px;font-size:12px;font-weight:700;transition:.2s}
+.btn:hover{background:#303030;border-color:#555}
+.btn.red{background:var(--red);border-color:var(--red)}
+.btn.red:hover{background:#f21a24}
+.btn.green{background:#153321;border-color:#285d3a}
+.btn.danger{background:#351316;border-color:#69262b}
+.btn.ghost{background:transparent}
+.btn.sm{padding:7px 10px;font-size:11px}
+.btn.icon{width:38px;height:38px;padding:0;font-size:16px}
+.main{width:min(1450px,94%);margin:auto}
+.hero{min-height:365px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding:60px;margin:24px 0 30px;border:1px solid #292929;border-radius:11px;background:linear-gradient(90deg,#090909 0%,rgba(9,9,9,.93) 38%,rgba(9,9,9,.35) 100%),linear-gradient(0deg,#090909 0%,transparent 65%),radial-gradient(circle at 80% 40%,#751019,#26090d 38%,#101010 80%)}
+.hero:after{content:"STOCKMETA";position:absolute;right:-20px;top:35%;font-size:clamp(55px,11vw,150px);font-weight:900;letter-spacing:-10px;color:#ffffff08;pointer-events:none}
+.hero-content{position:relative;z-index:2}
+.eyebrow{color:#ff6870;font-size:10px;font-weight:800;letter-spacing:3px}
+.hero h1{max-width:700px;font-size:clamp(40px,6vw,74px);line-height:1.04;letter-spacing:-3px;margin:20px 0}
+.hero h1 span{color:var(--red)}
+.hero p{max-width:570px;color:#bdbdbd;font-size:14px;line-height:1.9}
+.hero-actions{display:flex;gap:10px;margin-top:25px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-bottom:28px}
+.stat{background:linear-gradient(135deg,#191919,#111);border:1px solid #2b2b2b;padding:19px;border-radius:8px}
+.stat-top{display:flex;align-items:center;justify-content:space-between;color:#999;font-size:11px}
+.stat-icon{font-size:19px;color:var(--red)}
+.stat-number{font-size:28px;font-weight:900;margin-top:13px}
+.stat-note{font-size:10px;color:#777;margin-top:5px}
+.upload{border:2px dashed #3d3d3d;background:#131313;border-radius:9px;text-align:center;padding:36px 20px;margin-bottom:28px;transition:.2s}
+.upload.drag,.upload:hover{border-color:var(--red);background:#1b1011}
+.upload-icon{font-size:38px;color:var(--red);margin-bottom:10px}
+.upload h2{font-size:19px;margin:8px}
+.upload p{color:#888;font-size:12px}
+.workspace-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;padding:17px 0;border-bottom:1px solid #292929}
+.workspace-title{font-size:19px;font-weight:800}
+.workspace-sub{color:#888;font-size:11px;margin-top:5px}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:17px 0}
+.search{min-width:180px;flex:1;background:#191919;border:1px solid #383838;border-radius:6px;padding:10px 12px;color:white;outline:none}
+.search:focus{border-color:var(--red)}
+.select{background:#191919;border:1px solid #383838;border-radius:6px;padding:10px;color:white}
+.progress-wrap{margin:15px 0 22px}
+.progress-label{display:flex;justify-content:space-between;font-size:10px;color:#999;margin-bottom:8px}
+.progress{height:5px;background:#282828;border-radius:5px;overflow:hidden}
+.progress-fill{width:0;height:100%;background:var(--red);transition:width .25s}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:17px;padding-bottom:65px}
+.image-card{background:#171717;border:1px solid #303030;border-radius:8px;overflow:hidden;min-width:0;transition:.2s}
+.image-card:hover{border-color:#a52a30;transform:translateY(-3px);box-shadow:0 12px 30px #0008}
+.thumb{height:190px;position:relative;display:grid;place-items:center;background:#101010}
+.thumb img{width:100%;height:100%;object-fit:contain}
+.image-number{position:absolute;left:10px;top:10px;padding:5px 8px;background:#000a;border-radius:4px;font-size:10px}
+.card-content{padding:13px;display:flex;flex-direction:column;gap:11px}
+.filename{font-size:11px;color:#aaa;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.status{padding:7px 9px;border-radius:4px;font-size:10px;background:#252525;color:#aaa}
+.status.success{background:#12351f;color:#52d68c}
+.status.error{background:#391316;color:#ff7379}
+.status.loading{background:#3a2511;color:#e8b65b}
+.meta-block{min-width:0}
+.meta-label{font-size:9px;color:#f05b63;font-weight:800;letter-spacing:1.3px;margin-bottom:5px}
+.meta-value{font-size:12px;line-height:1.6;color:#ddd;overflow-wrap:anywhere;white-space:pre-wrap}
+.keyword-list{display:flex;flex-wrap:wrap;gap:5px}
+.keyword{padding:4px 6px;background:#292929;border:1px solid #393939;border-radius:3px;color:#ccc;font-size:9px}
+.card-buttons{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:4px}
+.card-buttons .btn{padding:8px 3px;font-size:10px}
+.empty{text-align:center;padding:65px 15px;color:#777}
+.empty-icon{font-size:45px;color:#444}
+.empty h3{color:#ddd}
+.overlay{position:fixed;inset:0;background:#000b;z-index:50;display:none}
+.overlay.show{display:block}
+.drawer{position:fixed;top:0;right:0;bottom:0;z-index:51;width:min(490px,100%);background:#141414;border-left:1px solid #383838;display:flex;flex-direction:column;transform:translateX(105%);transition:.25s}
+.drawer.show{transform:translateX(0)}
+.drawer-head,.drawer-foot{padding:17px 20px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #303030}
+.drawer-foot{border-top:1px solid #303030;border-bottom:0}
+.drawer-body{padding:20px;overflow:auto;flex:1}
+.section{margin-bottom:28px}
+.section h3{color:#f05b63;font-size:11px;letter-spacing:2px;margin-bottom:17px}
+.form-row{margin-bottom:14px}
+.form-row label,.edit-row label{display:block;color:#aaa;font-size:11px;margin-bottom:7px}
+.control{width:100%;background:#222;border:1px solid #3d3d3d;padding:11px;color:white;border-radius:5px;outline:none}
+.control:focus{border-color:var(--red)}
+textarea.control{resize:vertical;min-height:80px}
+.hint{font-size:10px;color:#777;line-height:1.7;margin-top:6px}
+.key-row{display:flex;gap:7px;margin-bottom:9px}
+.key-row input{flex:1;min-width:0}
+.key-row button{width:40px}
+.two-cols{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.modal{position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;padding:15px;background:#000d}
+.modal.show{display:flex}
+.modal-box{width:min(650px,100%);max-height:92vh;overflow:auto;background:#181818;border:1px solid #444;border-radius:9px}
+.modal-head{display:flex;align-items:center;justify-content:space-between;padding:17px 20px;border-bottom:1px solid #333}
+.modal-body{padding:20px}
+.edit-row{margin-bottom:15px}
+.modal-foot{display:flex;justify-content:flex-end;gap:8px;padding-top:15px}
+.close{background:none;border:0;font-size:25px;color:#999}
+.toast-area{position:fixed;z-index:100;right:20px;bottom:20px;width:min(350px,calc(100% - 40px))}
+.toast{background:#242424;border:1px solid #444;padding:13px;border-radius:6px;margin-top:8px;font-size:12px;box-shadow:0 5px 20px #0008}
+.toast.ok{border-left:3px solid var(--green)}
+.toast.error{border-left:3px solid var(--red)}
+.footer{padding:25px;text-align:center;color:#666;border-top:1px solid #292929;font-size:10px}
+@media(max-width:800px){.stats{grid-template-columns:repeat(2,1fr)}.hero{padding:40px 27px}}
+@media(max-width:550px){.header{height:62px;padding:0 3%}.brand{font-size:14px}.brand-icon{width:32px;height:32px}.connection{display:none}.header-right .btn{padding:8px;font-size:10px}.main{width:94%}.hero{min-height:300px;padding:35px 22px}.hero h1{font-size:42px}.hero:after{font-size:55px;letter-spacing:-4px}.stats{gap:8px}.stat{padding:13px}.stat-number{font-size:23px}.gallery{grid-template-columns:1fr}.toolbar>*{min-width:0}.workspace-head{align-items:flex-start}}
 </style>
 </head>
-
 <body>
 <div class="app">
-
 <header class="header">
-  <div class="brand">
-    <div class="brand-icon">S</div>
-    <div class="brand-name">
-      STOCKMETA <span>AI</span>
-      <small>CREATIVE STUDIO</small>
-    </div>
-  </div>
-
+  <div class="brand"><div class="brand-icon">S</div><div class="brand-name">STOCKMETA <span>AI</span><small>CREATIVE STUDIO</small></div></div>
   <div class="header-right">
-    <div class="connection">
-      <span class="dot" id="connectionDot"></span>
-      <span id="connectionText">API NOT CONNECTED</span>
-    </div>
+    <div class="connection"><span class="dot" id="connectionDot"></span><span id="connectionText">API NOT CONNECTED</span></div>
+    <button class="btn" id="googleLoginBtn">☁ Connect Google</button>
     <button class="btn" id="settingsOpen">⚙ Settings</button>
     <button class="btn red" id="uploadOpen">＋ Upload</button>
   </div>
 </header>
 
 <main class="main">
-
 <section class="hero">
   <div class="hero-content">
     <div class="eyebrow">YOUR AI STOCK METADATA WORKSPACE</div>
     <h1>Make Your Images<br><span>Stock Ready.</span></h1>
-    <p>
-      Transform images into professional stock metadata.
-      Generate accurate titles, descriptions, keywords and categories
-      with AI-powered image analysis.
-    </p>
-    <div class="hero-actions">
-      <button class="btn red" id="heroUpload">＋ Add Images</button>
-      <button class="btn" id="heroSettings">Configure AI ↗</button>
-    </div>
+    <p>Transform images into professional stock metadata. Generate accurate titles, descriptions, keywords and categories with AI-powered image analysis.</p>
+    <div class="hero-actions"><button class="btn red" id="heroUpload">＋ Add Images</button><button class="btn" id="heroSettings">Configure AI ↗</button></div>
   </div>
 </section>
 
 <section class="stats">
-  <div class="stat">
-    <div class="stat-top">TOTAL IMAGES <span class="stat-icon">▧</span></div>
-    <div class="stat-number" id="totalStat">0</div>
-    <div class="stat-note">Uploaded images</div>
-  </div>
-
-  <div class="stat">
-    <div class="stat-top">COMPLETED <span class="stat-icon">✓</span></div>
-    <div class="stat-number" id="doneStat">0</div>
-    <div class="stat-note">Generated metadata</div>
-  </div>
-
-  <div class="stat">
-    <div class="stat-top">PENDING <span class="stat-icon">◷</span></div>
-    <div class="stat-number" id="pendingStat">0</div>
-    <div class="stat-note">Waiting for AI</div>
-  </div>
-
-  <div class="stat">
-    <div class="stat-top">FAILED <span class="stat-icon">!</span></div>
-    <div class="stat-number" id="failedStat">0</div>
-    <div class="stat-note">Needs attention</div>
-  </div>
+  <div class="stat"><div class="stat-top">TOTAL IMAGES <span class="stat-icon">▧</span></div><div class="stat-number" id="totalStat">0</div><div class="stat-note">Uploaded images</div></div>
+  <div class="stat"><div class="stat-top">COMPLETED <span class="stat-icon">✓</span></div><div class="stat-number" id="doneStat">0</div><div class="stat-note">Generated metadata</div></div>
+  <div class="stat"><div class="stat-top">PENDING <span class="stat-icon">◷</span></div><div class="stat-number" id="pendingStat">0</div><div class="stat-note">Waiting for AI</div></div>
+  <div class="stat"><div class="stat-top">FAILED <span class="stat-icon">!</span></div><div class="stat-number" id="failedStat">0</div><div class="stat-note">Needs attention</div></div>
 </section>
 
 <section class="upload" id="dropArea">
-  <div class="upload-icon">⇧</div>
-  <h2>Upload Your Creative Assets</h2>
+  <div class="upload-icon">⇧</div><h2>Upload Your Creative Assets</h2>
   <p>Drag and drop images or browse your computer</p>
   <button class="btn red" id="browseBtn">Browse Images</button>
   <p>JPG · PNG · WEBP | Maximum 500 images | 25 MB per image</p>
 </section>
-
 <input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp" multiple hidden>
 
 <section>
   <div class="workspace-head">
-    <div>
-      <div class="workspace-title">Your Workspace</div>
-      <div class="workspace-sub" id="workspaceInfo">0 images in your library</div>
-    </div>
-
+    <div><div class="workspace-title">Your Workspace</div><div class="workspace-sub" id="workspaceInfo">0 images in your library</div></div>
     <div class="toolbar">
       <button class="btn red" id="generateBtn">✦ Generate All</button>
       <button class="btn danger" id="stopBtn" disabled>■ Stop</button>
@@ -736,68 +173,27 @@ textarea.control {resize:vertical;min-height:80px}
       <button class="btn" id="clearBtn">Clear All</button>
     </div>
   </div>
-
-  <div class="progress-wrap">
-    <div class="progress-label">
-      <span id="progressText">PROCESSING PROGRESS</span>
-      <span id="progressPercent">0%</span>
-    </div>
-    <div class="progress"><div class="progress-fill" id="progressFill"></div></div>
-  </div>
-
+  <div class="progress-wrap"><div class="progress-label"><span id="progressText">PROCESSING PROGRESS</span><span id="progressPercent">0%</span></div><div class="progress"><div class="progress-fill" id="progressFill"></div></div></div>
   <div class="toolbar">
     <input class="search" id="searchInput" placeholder="Search image names or metadata...">
-
-    <select class="select" id="filterSelect">
-      <option value="all">All Images</option>
-      <option value="pending">Pending</option>
-      <option value="success">Completed</option>
-      <option value="error">Failed</option>
-    </select>
-
-    <select class="select" id="sortSelect">
-      <option value="newest">Newest First</option>
-      <option value="oldest">Oldest First</option>
-      <option value="name">Name A–Z</option>
-    </select>
+    <select class="select" id="filterSelect"><option value="all">All Images</option><option value="pending">Pending</option><option value="success">Completed</option><option value="error">Failed</option></select>
+    <select class="select" id="sortSelect"><option value="newest">Newest First</option><option value="oldest">Oldest First</option><option value="name">Name A–Z</option></select>
   </div>
-
   <div class="gallery" id="gallery"></div>
-
-  <div class="empty" id="emptyState">
-    <div class="empty-icon">▧</div>
-    <h3>Your workspace is empty</h3>
-    <p>Upload images to start creating metadata.</p>
-  </div>
+  <div class="empty" id="emptyState"><div class="empty-icon">▧</div><h3>Your workspace is empty</h3><p>Upload images to start creating metadata.</p></div>
 </section>
-
 </main>
-
-<footer class="footer">
-  STOCKMETA AI STUDIO · PREMIUM EDITION · 2026
-</footer>
-
+<footer class="footer">STOCKMETA AI STUDIO · PREMIUM EDITION · 2026</footer>
 </div>
 
-<!-- SETTINGS -->
-
 <div class="overlay" id="overlay"></div>
-
 <aside class="drawer" id="drawer">
-  <div class="drawer-head">
-    <strong>AI Studio Settings</strong>
-    <button class="close" id="settingsClose">×</button>
-  </div>
-
+  <div class="drawer-head"><strong>AI Studio Settings</strong><button class="close" id="settingsClose">×</button></div>
   <div class="drawer-body">
-
     <section class="section">
       <h3>01 — API CONFIGURATION</h3>
-
       <div id="keyContainer"></div>
-
       <button class="btn" id="addKeyBtn">＋ Add API Key</button>
-
       <div class="form-row" style="margin-top:18px">
         <label>Gemini Model</label>
         <select class="control" id="model">
@@ -806,155 +202,79 @@ textarea.control {resize:vertical;min-height:80px}
           <option value="gemini-2.0-flash">Gemini 2.0 Flash</option>
         </select>
       </div>
-
       <button class="btn green" id="testApiBtn">Test API Connection</button>
       <div class="hint" id="apiStatus">API not tested.</div>
-      <div class="hint">API keys are automatically saved in this browser and device. They are stored locally and are not encrypted. Avoid using this on shared computers.</div>
+      <div class="hint">API keys are saved in this browser and included in your private Google Drive app-data backup. They are not end-to-end encrypted; protect your Google account and never share your OAuth access.</div>
       <p><a style="color:#ff626a" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Get Gemini API Key ↗</a></p>
     </section>
 
     <section class="section">
       <h3>02 — METADATA SETTINGS</h3>
-
-      <div class="form-row">
-        <label>Stock Platform</label>
-        <select class="control" id="platform">
-          <option>Adobe Stock</option>
-          <option>Shutterstock</option>
-          <option>Freepik</option>
-          <option>iStock</option>
-          <option>Generic Stock</option>
-        </select>
-      </div>
-
-      <div class="form-row">
-        <label>Title Style</label>
-        <select class="control" id="titleStyle">
-          <option>SEO Optimized</option>
-          <option>Simple & Clear</option>
-          <option>Descriptive</option>
-        </select>
-      </div>
-
-      <div class="form-row">
-        <label>Description Length</label>
-        <select class="control" id="descriptionLength">
-          <option>Short</option>
-          <option selected>Medium</option>
-          <option>Long</option>
-        </select>
-      </div>
-
-      <div class="form-row">
-        <label>Keywords (5–50)</label>
-        <input class="control" type="number" id="keywordCount" min="5" max="50" value="35">
-      </div>
-
-      <div class="form-row">
-        <label>Parallel Processing (1–8)</label>
-        <input class="control" type="number" id="concurrency" min="1" max="8" value="2">
-        <div class="hint">Higher concurrency may trigger API rate limits.</div>
-      </div>
-
-      <div class="form-row">
-        <label>Image Max Dimension</label>
-        <select class="control" id="imageSize">
-          <option value="1024">1024 px</option>
-          <option value="1600" selected>1600 px</option>
-          <option value="2048">2048 px</option>
-        </select>
-      </div>
-
-      <div class="form-row">
-        <label>Custom Instructions</label>
-        <textarea class="control" id="instructions" placeholder="Describe your preferred metadata style..."></textarea>
-      </div>
+      <div class="form-row"><label>Stock Platform</label><select class="control" id="platform"><option>Adobe Stock</option><option>Shutterstock</option><option>Freepik</option><option>iStock</option><option>Generic Stock</option></select></div>
+      <div class="form-row"><label>Title Style</label><select class="control" id="titleStyle"><option>SEO Optimized</option><option>Simple & Clear</option><option>Descriptive</option></select></div>
+      <div class="form-row"><label>Description Length</label><select class="control" id="descriptionLength"><option>Short</option><option selected>Medium</option><option>Long</option></select></div>
+      <div class="form-row"><label>Keywords (5–50)</label><input class="control" type="number" id="keywordCount" min="5" max="50" value="35"></div>
+      <div class="form-row"><label>Parallel Processing (1–8)</label><input class="control" type="number" id="concurrency" min="1" max="8" value="2"><div class="hint">Higher concurrency may trigger API rate limits.</div></div>
+      <div class="form-row"><label>Image Max Dimension</label><select class="control" id="imageSize"><option value="1024">1024 px</option><option value="1600" selected>1600 px</option><option value="2048">2048 px</option></select></div>
+      <div class="form-row"><label>Custom Instructions</label><textarea class="control" id="instructions" placeholder="Describe your preferred metadata style..."></textarea></div>
     </section>
 
     <section class="section">
-      <h3>03 — STORAGE</h3>
-      <p class="hint">Images and metadata are stored locally in IndexedDB. Clearing browser data may delete them.</p>
-      <button class="btn danger" id="clearStorageBtn">Clear Local Library</button>
+      <h3>03 — STORAGE & GOOGLE DRIVE</h3>
+      <p class="hint">Images and metadata remain in this browser. Your app settings and Gemini API keys can be backed up privately to your Google Drive app data area.</p>
+      <div class="hint" id="driveStatus">Google Drive is not connected.</div>
+      <button class="btn" id="driveSyncBtn">↻ Sync Settings to Drive</button>
+      <button class="btn danger" id="clearStorageBtn" style="margin-top:10px">Clear Local Library</button>
     </section>
-
   </div>
-
-  <div class="drawer-foot">
-    <button class="btn" id="settingsCancel">Cancel</button>
-    <button class="btn red" id="settingsSave">Save Settings</button>
-  </div>
+  <div class="drawer-foot"><button class="btn" id="settingsCancel">Cancel</button><button class="btn red" id="settingsSave">Save Settings</button></div>
 </aside>
-
-<!-- EDITOR -->
 
 <div class="modal" id="editModal">
   <div class="modal-box">
-    <div class="modal-head">
-      <strong>Edit Image Metadata</strong>
-      <button class="close" id="editClose">×</button>
-    </div>
-
+    <div class="modal-head"><strong>Edit Image Metadata</strong><button class="close" id="editClose">×</button></div>
     <div class="modal-body">
-      <div class="edit-row">
-        <label>Title</label>
-        <input class="control" id="editTitle" maxlength="250">
-      </div>
-
-      <div class="edit-row">
-        <label>Description</label>
-        <textarea class="control" id="editDescription" maxlength="2500"></textarea>
-      </div>
-
-      <div class="edit-row">
-        <label>Keywords — comma separated</label>
-        <textarea class="control" id="editKeywords"></textarea>
-      </div>
-
-      <div class="edit-row">
-        <label>Category</label>
-        <input class="control" id="editCategory">
-      </div>
-
-      <div class="modal-foot">
-        <button class="btn" id="editCancel">Cancel</button>
-        <button class="btn red" id="editSave">Save Changes</button>
-      </div>
+      <div class="edit-row"><label>Title</label><input class="control" id="editTitle" maxlength="250"></div>
+      <div class="edit-row"><label>Description</label><textarea class="control" id="editDescription" maxlength="2500"></textarea></div>
+      <div class="edit-row"><label>Keywords — comma separated</label><textarea class="control" id="editKeywords"></textarea></div>
+      <div class="edit-row"><label>Category</label><input class="control" id="editCategory"></div>
+      <div class="modal-foot"><button class="btn" id="editCancel">Cancel</button><button class="btn red" id="editSave">Save Changes</button></div>
     </div>
   </div>
 </div>
-
 <div class="toast-area" id="toastArea"></div>
 
 <script>
 'use strict';
 
-/* ==================================
-   STOCKMETA AI — APPLICATION CORE
-================================== */
-
-const $ = id => document.getElementById(id);
-
-const DB_NAME = 'StockMetaStudioDB';
-const DB_VERSION = 1;
-const STORE_NAME = 'assets';
-const MAX_IMAGES = 500;
-const MAX_FILE_SIZE = 25 * 1024 * 1024;
-const API_KEYS_STORAGE_KEY = 'sm_api_keys';
-
-const API_URL =
-'https://generativelanguage.googleapis.com/v1beta/models/';
+const $=id=>document.getElementById(id);
+const DB_NAME='StockMetaStudioDB';
+const DB_VERSION=1;
+const STORE_NAME='assets';
+const MAX_IMAGES=500;
+const MAX_FILE_SIZE=25*1024*1024;
+const API_URL='https://generativelanguage.googleapis.com/v1beta/models/';
 
 let database;
-let assets = [];
-let apiKeys = [];
-let keyIndex = 0;
-let running = false;
-let stopRequested = false;
-let activeControllers = new Set();
-let editingId = null;
-let urls = new Map();
+let assets=[];
+let apiKeys=[];
+let keyIndex=0;
+let running=false;
+let stopRequested=false;
+let activeControllers=new Set();
+let editingId=null;
+let urls=new Map();
+let googleTokenClient=null;
+let googleAccessToken='';
+let driveSettingsFileId=null;
+let driveSyncBusy=false;
 
-const DEFAULTS = {
+/* নিজের Google OAuth Web Client ID এখানে বসাও */
+const GOOGLE_CLIENT_ID='PASTE_YOUR_GOOGLE_OAUTH_CLIENT_ID_HERE';
+const DRIVE_SCOPE='https://www.googleapis.com/auth/drive.appdata';
+const DRIVE_SETTINGS_FILE='stockmeta-settings.json';
+
+const DEFAULTS={
   model:'gemini-2.5-flash',
   platform:'Adobe Stock',
   titleStyle:'SEO Optimized',
@@ -964,22 +284,13 @@ const DEFAULTS = {
   imageSize:1600,
   instructions:''
 };
+let config={...DEFAULTS};
 
-let config = {...DEFAULTS};
-
-/* UTILITIES */
-
-function id() {
-  return crypto.randomUUID ?
-    crypto.randomUUID() :
-    Date.now()+'-'+Math.random().toString(36).slice(2);
+function id(){
+  return crypto.randomUUID?crypto.randomUUID():Date.now()+'-'+Math.random().toString(36).slice(2);
 }
-
-function clamp(v,min,max) {
-  return Math.max(min,Math.min(max,Number(v)||min));
-}
-
-function notify(message,type='') {
+function clamp(v,min,max){return Math.max(min,Math.min(max,Number(v)||min))}
+function notify(message,type=''){
   const el=document.createElement('div');
   el.className='toast '+type;
   el.textContent=message;
@@ -987,340 +298,311 @@ function notify(message,type='') {
   setTimeout(()=>el.remove(),4000);
 }
 
-function safeText(value) {
-  return String(value??'');
-}
-
 /* DATABASE */
-
-function openDatabase() {
+function openDatabase(){
   return new Promise((resolve,reject)=>{
     const request=indexedDB.open(DB_NAME,DB_VERSION);
-
     request.onupgradeneeded=()=>{
       const db=request.result;
-      if(!db.objectStoreNames.contains(STORE_NAME)) {
-        db.createObjectStore(STORE_NAME,{keyPath:'id'});
-      }
+      if(!db.objectStoreNames.contains(STORE_NAME))db.createObjectStore(STORE_NAME,{keyPath:'id'});
     };
-
     request.onsuccess=()=>resolve(request.result);
     request.onerror=()=>reject(request.error);
   });
 }
-
-function transaction(mode,callback) {
+function transaction(mode,callback){
   return new Promise((resolve,reject)=>{
     const tx=database.transaction(STORE_NAME,mode);
     const store=tx.objectStore(STORE_NAME);
     let result;
-
     tx.oncomplete=()=>resolve(result);
     tx.onerror=()=>reject(tx.error);
     tx.onabort=()=>reject(tx.error);
-
-    try {
+    try{
       const request=callback(store);
-
-      if(request) {
+      if(request){
         request.onsuccess=()=>result=request.result;
         request.onerror=()=>reject(request.error);
       }
-    } catch(error) {
-      reject(error);
-    }
+    }catch(error){reject(error)}
   });
 }
-
-async function saveAsset(item) {
+async function saveAsset(item){
   const data={...item};
   delete data.url;
   await transaction('readwrite',store=>store.put(data));
 }
-
-async function removeAsset(idValue) {
+async function removeAsset(idValue){
   await transaction('readwrite',store=>store.delete(idValue));
 }
 
 /* CONFIGURATION */
-
-function loadConfig() {
-  try {
-    config={
-      ...DEFAULTS,
-      ...JSON.parse(localStorage.getItem('sm_config')||'{}')
-    };
-  } catch {
-    config={...DEFAULTS};
-  }
-
-  Object.keys(DEFAULTS).forEach(key=>{
-    if($(key)) $(key).value=config[key];
-  });
+function loadConfig(){
+  try{
+    config={...DEFAULTS,...JSON.parse(localStorage.getItem('sm_config')||'{}')};
+  }catch{config={...DEFAULTS}}
+  Object.keys(DEFAULTS).forEach(key=>{if($(key))$(key).value=config[key]});
 }
-
-function saveConfig() {
-  Object.keys(DEFAULTS).forEach(key=>{
-    config[key]=$(key).value;
-  });
-
+async function saveConfig(){
+  Object.keys(DEFAULTS).forEach(key=>{config[key]=$(key).value});
   config.keywordCount=clamp(config.keywordCount,5,50);
   config.concurrency=clamp(config.concurrency,1,8);
   config.imageSize=clamp(config.imageSize,512,2048);
-
   localStorage.setItem('sm_config',JSON.stringify(config));
-
-  notify('Settings saved successfully.','ok');
+  localStorage.setItem('sm_api_keys',JSON.stringify(apiKeys.map(k=>k.value.trim()).filter(Boolean)));
+  if(googleAccessToken){
+    try{
+      await syncSettingsToDrive();
+      notify('Settings saved locally and synced to Google Drive.','ok');
+    }catch(error){notify('Saved locally. Drive sync failed: '+error.message,'error')}
+  }else notify('Settings saved locally. Connect Google to back them up to Drive.','ok');
   closeSettings();
 }
 
-/* API KEYS — LOCAL STORAGE AUTO SAVE */
-
-function persistApiKeys() {
-  try {
-    const savedKeys = apiKeys
-      .map(key => key.value.trim())
-      .filter(Boolean);
-
-    localStorage.setItem(
-      API_KEYS_STORAGE_KEY,
-      JSON.stringify(savedKeys)
-    );
-  } catch(error) {
-    notify('Could not save API keys: '+error.message,'error');
-  }
-}
-
-function loadApiKeys() {
-  try {
-    const saved = JSON.parse(
-      localStorage.getItem(API_KEYS_STORAGE_KEY) || '[]'
-    );
-
-    if(Array.isArray(saved)) {
-      apiKeys = saved
-        .filter(value => typeof value === 'string' && value.trim())
-        .map(value => ({
-          id:id(),
-          value:value.trim()
-        }));
-    } else {
-      apiKeys = [];
-    }
-  } catch(error) {
-    apiKeys = [];
-  }
-
-  if(!apiKeys.length) {
-    apiKeys = [{id:id(),value:''}];
-  }
-
-  renderKeys();
-  updateConnection();
-}
-
-function addKey(value='') {
+/* API KEYS */
+function addKey(value=''){
   apiKeys.push({id:id(),value});
   renderKeys();
-  persistApiKeys();
 }
-
-function renderKeys() {
+function renderKeys(){
   const container=$('keyContainer');
   container.replaceChildren();
-
   apiKeys.forEach(key=>{
     const row=document.createElement('div');
     row.className='key-row';
-
     const input=document.createElement('input');
     input.className='control';
     input.type='password';
     input.placeholder='Gemini API Key';
     input.autocomplete='off';
     input.value=key.value;
-
     input.addEventListener('input',()=>{
       key.value=input.value.trim();
-      persistApiKeys();
       updateConnection();
     });
-
     const remove=document.createElement('button');
     remove.className='btn danger';
     remove.textContent='×';
-
     remove.onclick=()=>{
       apiKeys=apiKeys.filter(k=>k.id!==key.id);
       renderKeys();
-      persistApiKeys();
       updateConnection();
     };
-
     row.append(input,remove);
     container.append(row);
   });
 }
-
-function nextKey() {
+function nextKey(){
   const valid=apiKeys.filter(k=>k.value.trim());
-
-  if(!valid.length) {
-    throw new Error('Please add a Gemini API Key.');
-  }
-
+  if(!valid.length)throw new Error('Please add a Gemini API Key.');
   const selected=valid[keyIndex%valid.length];
   keyIndex++;
-
   return selected.value.trim();
 }
-
-function updateConnection() {
+function updateConnection(){
   const connected=apiKeys.some(k=>k.value.trim());
-
   $('connectionDot').classList.toggle('online',connected);
   $('connectionText').textContent=connected?'KEY ADDED':'API NOT CONNECTED';
 }
 
-/* DRAWER */
+/* GOOGLE LOGIN + DRIVE SETTINGS BACKUP */
+function setDriveStatus(message){
+  const el=$('driveStatus');
+  if(el)el.textContent=message;
+}
+function googleReady(){
+  return !!(window.google&&google.accounts&&google.accounts.oauth2);
+}
+function connectGoogle(){
+  if(GOOGLE_CLIENT_ID.includes('PASTE_YOUR_')){
+    notify('First add your Google OAuth Client ID in the code.','error');
+    setDriveStatus('Setup required: add your Google OAuth Client ID.');
+    return;
+  }
+  if(!googleReady()){
+    notify('Google Login library is still loading. Try again.','error');
+    return;
+  }
+  googleTokenClient=google.accounts.oauth2.initTokenClient({
+    client_id:GOOGLE_CLIENT_ID,
+    scope:DRIVE_SCOPE,
+    callback:async response=>{
+      if(response.error){
+        setDriveStatus('Google authorization failed: '+response.error);
+        notify('Google authorization failed.','error');
+        return;
+      }
+      googleAccessToken=response.access_token;
+      $('googleLoginBtn').textContent='✓ Google Connected';
+      setDriveStatus('Google connected. Checking your saved settings...');
+      try{
+        const restored=await loadSettingsFromDrive();
+        $('googleLoginBtn').textContent='✓ Google Connected';
+        setDriveStatus(restored?'✓ Settings restored from Google Drive.':'No backup found. Save Settings to create one.');
+        notify(restored?'Google connected. Settings restored.':'Google connected. No previous backup found.','ok');
+      }catch(error){
+        setDriveStatus('Connected, but Drive restore failed: '+error.message);
+        notify('Drive restore failed: '+error.message,'error');
+      }
+    }
+  });
+  googleTokenClient.requestAccessToken({prompt:'consent'});
+}
+function disconnectGoogle(){
+  if(googleAccessToken&&googleReady())google.accounts.oauth2.revoke(googleAccessToken,()=>{});
+  googleAccessToken='';
+  googleTokenClient=null;
+  $('googleLoginBtn').textContent='☁ Connect Google';
+  setDriveStatus('Google Drive disconnected. Local settings remain saved.');
+}
+async function driveRequest(url,options={}){
+  if(!googleAccessToken)throw new Error('Connect Google first.');
+  const headers={...(options.headers||{}),Authorization:'Bearer '+googleAccessToken};
+  const response=await fetch(url,{...options,headers});
+  if(response.status===401){
+    disconnectGoogle();
+    throw new Error('Google session expired. Connect again.');
+  }
+  if(!response.ok){
+    const body=await response.json().catch(()=>({}));
+    throw new Error(body.error?.message||'Google Drive request failed ('+response.status+').');
+  }
+  return response;
+}
+async function findDriveSettingsFile(){
+  const q="name='"+DRIVE_SETTINGS_FILE+"' and 'appDataFolder' in parents and trashed=false";
+  const response=await driveRequest('https://www.googleapis.com/drive/v3/files?q='+encodeURIComponent(q)+'&spaces=appDataFolder&fields=files(id,name,modifiedTime)&pageSize=10');
+  const data=await response.json();
+  return data.files?.[0]||null;
+}
+function getSettingsBackup(){
+  return{
+    schemaVersion:1,
+    app:'StockMeta AI',
+    updatedAt:new Date().toISOString(),
+    config:{...config},
+    apiKeys:apiKeys.map(k=>k.value.trim()).filter(Boolean)
+  };
+}
+async function syncSettingsToDrive(){
+  if(driveSyncBusy)return;
+  if(!googleAccessToken)throw new Error('Connect Google first.');
+  driveSyncBusy=true;
+  setDriveStatus('Syncing settings to your Google Drive...');
+  try{
+    const payload=JSON.stringify(getSettingsBackup(),null,2);
+    const existing=await findDriveSettingsFile();
+    if(existing){
+      driveSettingsFileId=existing.id;
+      await driveRequest('https://www.googleapis.com/upload/drive/v3/files/'+encodeURIComponent(existing.id)+'?uploadType=media',{
+        method:'PATCH',
+        headers:{'Content-Type':'application/json'},
+        body:payload
+      });
+    }else{
+      const boundary='stockmeta_'+Math.random().toString(16).slice(2);
+      const metadata={name:DRIVE_SETTINGS_FILE,mimeType:'application/json',parents:['appDataFolder']};
+      const body='--'+boundary+'\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n'+JSON.stringify(metadata)+'\r\n--'+boundary+'\r\nContent-Type: application/json\r\n\r\n'+payload+'\r\n--'+boundary+'--';
+      const response=await driveRequest('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id,name',{
+        method:'POST',
+        headers:{'Content-Type':'multipart/related; boundary='+boundary},
+        body
+      });
+      const created=await response.json();
+      driveSettingsFileId=created.id;
+    }
+    setDriveStatus('✓ Settings backed up to Google Drive · '+new Date().toLocaleString());
+  }finally{driveSyncBusy=false}
+}
+async function loadSettingsFromDrive(){
+  const file=await findDriveSettingsFile();
+  if(!file){
+    setDriveStatus('No previous backup found. Save Settings to create your first backup.');
+    return false;
+  }
+  driveSettingsFileId=file.id;
+  const response=await driveRequest('https://www.googleapis.com/drive/v3/files/'+encodeURIComponent(file.id)+'?alt=media');
+  const backup=await response.json();
+  if(backup.schemaVersion!==1||backup.app!=='StockMeta AI')throw new Error('Unsupported or invalid StockMeta backup.');
+  config={...DEFAULTS,...(backup.config||{})};
+  apiKeys=(Array.isArray(backup.apiKeys)?backup.apiKeys:[]).filter(x=>typeof x==='string'&&x.trim()).map(value=>({id:id(),value}));
+  localStorage.setItem('sm_config',JSON.stringify(config));
+  localStorage.setItem('sm_api_keys',JSON.stringify(apiKeys.map(k=>k.value)));
+  Object.keys(DEFAULTS).forEach(key=>{if($(key))$(key).value=config[key]});
+  renderKeys();
+  updateConnection();
+  return true;
+}
 
-function openSettings() {
+/* DRAWER */
+function openSettings(){
   $('drawer').classList.add('show');
   $('overlay').classList.add('show');
 }
-
-function closeSettings() {
+function closeSettings(){
   $('drawer').classList.remove('show');
   $('overlay').classList.remove('show');
 }
 
 /* UPLOAD */
-
-function createPreview(item) {
-  if(urls.has(item.id)) return urls.get(item.id);
-
+function createPreview(item){
+  if(urls.has(item.id))return urls.get(item.id);
   const url=URL.createObjectURL(item.blob);
   urls.set(item.id,url);
-
   return url;
 }
-
-async function loadLibrary() {
+async function loadLibrary(){
   database=await openDatabase();
-
   const records=await transaction('readonly',store=>store.getAll());
-
-  assets=records.map(item=>({
-    ...item,
-    status:item.status||'pending',
-    metadata:item.metadata||null
-  }));
-
+  assets=records.map(item=>({...item,status:item.status||'pending',metadata:item.metadata||null}));
   renderAll();
 }
-
-async function uploadFiles(fileList) {
-  const selected=Array.from(fileList).filter(file=>
-    ['image/jpeg','image/png','image/webp'].includes(file.type)
-  );
-
-  if(!selected.length) {
-    notify('Select JPG, PNG or WEBP images.','error');
-    return;
-  }
-
+async function uploadFiles(fileList){
+  const selected=Array.from(fileList).filter(file=>['image/jpeg','image/png','image/webp'].includes(file.type));
+  if(!selected.length){notify('Select JPG, PNG or WEBP images.','error');return}
   let remaining=MAX_IMAGES-assets.length;
-
-  if(remaining<=0) {
-    notify('Maximum image limit reached.','error');
-    return;
+  if(remaining<=0){notify('Maximum image limit reached.','error');return}
+  for(const file of selected.slice(0,remaining)){
+    if(file.size>MAX_FILE_SIZE){notify(file.name+' is larger than 25 MB.','error');continue}
+    const item={id:id(),name:file.name,blob:file,type:file.type,size:file.size,created:Date.now(),status:'pending',metadata:null,error:''};
+    try{await saveAsset(item);assets.push(item)}
+    catch(error){notify('Storage error: '+error.message,'error')}
   }
-
-  for(const file of selected.slice(0,remaining)) {
-    if(file.size>MAX_FILE_SIZE) {
-      notify(file.name+' is larger than 25 MB.','error');
-      continue;
-    }
-
-    const item={
-      id:id(),
-      name:file.name,
-      blob:file,
-      type:file.type,
-      size:file.size,
-      created:Date.now(),
-      status:'pending',
-      metadata:null,
-      error:''
-    };
-
-    try {
-      await saveAsset(item);
-      assets.push(item);
-    } catch(error) {
-      notify('Storage error: '+error.message,'error');
-    }
-  }
-
   $('fileInput').value='';
   renderAll();
   notify('Images imported.','ok');
 }
 
 /* IMAGE PROCESSING */
-
-async function prepareImage(blob) {
+async function prepareImage(blob){
   const bitmap=await createImageBitmap(blob);
   const max=Number(config.imageSize);
-
-  const scale=Math.min(
-    1,
-    max/Math.max(bitmap.width,bitmap.height)
-  );
-
+  const scale=Math.min(1,max/Math.max(bitmap.width,bitmap.height));
   const canvas=document.createElement('canvas');
   canvas.width=Math.round(bitmap.width*scale);
   canvas.height=Math.round(bitmap.height*scale);
-
   const ctx=canvas.getContext('2d');
   ctx.drawImage(bitmap,0,0,canvas.width,canvas.height);
   bitmap.close();
-
-  const output=await new Promise(resolve=>
-    canvas.toBlob(resolve,'image/jpeg',0.85)
-  );
-
-  if(!output) throw new Error('Image conversion failed.');
-
+  const output=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',0.85));
+  if(!output)throw new Error('Image conversion failed.');
   const bytes=new Uint8Array(await output.arrayBuffer());
   let binary='';
-
-  for(let i=0;i<bytes.length;i+=32768) {
-    binary+=String.fromCharCode(...bytes.subarray(i,i+32768));
-  }
-
-  return {
-    mimeType:'image/jpeg',
-    data:btoa(binary)
-  };
+  for(let i=0;i<bytes.length;i+=32768)binary+=String.fromCharCode(...bytes.subarray(i,i+32768));
+  return{mimeType:'image/jpeg',data:btoa(binary)};
 }
 
 /* AI PROMPT */
-
-function makePrompt() {
-  return `
+function makePrompt(){
+  return`
 You are a professional commercial stock image metadata specialist.
-
 Platform: ${config.platform}
 Title style: ${config.titleStyle}
 Description length: ${config.descriptionLength}
 Keyword count: ${config.keywordCount}
-
 Instructions:
-${config.instructions || 'Generate accurate commercial stock metadata.'}
-
+${config.instructions||'Generate accurate commercial stock metadata.'}
 Analyze the attached image.
-
 Requirements:
 - Describe only visible and verifiable details.
 - Do not invent objects, places or people.
@@ -1330,664 +612,400 @@ Requirements:
 - Put the most important keyword first.
 - Avoid keyword repetition.
 - Choose an appropriate stock category.
-
 Return valid JSON only:
-{
- "title":"...",
- "description":"...",
- "keywords":["..."],
- "category":"..."
-}
+{"title":"...","description":"...","keywords":["..."],"category":"..."}
 `;
 }
 
 /* GEMINI API */
-
-function parseJSON(text) {
-  const cleaned=text
-    .replace(/```json/gi,'')
-    .replace(/```/g,'')
-    .trim();
-
+function parseJSON(text){
+  const cleaned=text.replace(/```json/gi,'').replace(/```/g,'').trim();
   const start=cleaned.indexOf('{');
   const end=cleaned.lastIndexOf('}');
-
-  if(start<0 || end<0) {
-    throw new Error('Invalid JSON response from AI.');
-  }
-
+  if(start<0||end<0)throw new Error('Invalid JSON response from AI.');
   return JSON.parse(cleaned.slice(start,end+1));
 }
-
-async function generateMetadata(item,signal) {
+async function generateMetadata(item,signal){
   const image=await prepareImage(item.blob);
   const model=String(config.model).trim();
-
   const payload={
-    contents:[{
-      parts:[
-        {text:makePrompt()},
-        {inline_data:{
-          mime_type:image.mimeType,
-          data:image.data
-        }}
-      ]
-    }],
-    generationConfig:{
-      temperature:0.2,
-      responseMimeType:'application/json'
-    }
+    contents:[{parts:[{text:makePrompt()},{inline_data:{mime_type:image.mimeType,data:image.data}}]}],
+    generationConfig:{temperature:0.2,responseMimeType:'application/json'}
   };
-
   const validKeys=apiKeys.filter(k=>k.value.trim());
-  if(!validKeys.length) throw new Error('Add an API key first.');
-
+  if(!validKeys.length)throw new Error('Add an API key first.');
   let lastError='Generation failed.';
-
-  for(let attempt=0;attempt<validKeys.length;attempt++) {
-    if(signal.aborted) throw new DOMException('Stopped','AbortError');
-
+  for(let attempt=0;attempt<validKeys.length;attempt++){
+    if(signal.aborted)throw new DOMException('Stopped','AbortError');
     const key=nextKey();
-
-    try {
-      const response=await fetch(
-        API_URL+encodeURIComponent(model)+':generateContent?key='+encodeURIComponent(key),
-        {
-          method:'POST',
-          headers:{'Content-Type':'application/json'},
-          body:JSON.stringify(payload),
-          signal
-        }
-      );
-
+    try{
+      const response=await fetch(API_URL+encodeURIComponent(model)+':generateContent?key='+encodeURIComponent(key),{
+        method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),signal
+      });
       const data=await response.json().catch(()=>({}));
-
-      if(!response.ok) {
+      if(!response.ok){
         lastError=data.error?.message||'HTTP '+response.status;
-
-        if([400,403,404].includes(response.status)) {
-          throw new Error(lastError);
-        }
-
+        if([400,403,404].includes(response.status))throw new Error(lastError);
         continue;
       }
-
-      const responseText=data.candidates?.[0]?.content?.parts
-        ?.map(p=>p.text||'').join('');
-
-      if(!responseText) throw new Error('Empty AI response.');
-
+      const responseText=data.candidates?.[0]?.content?.parts?.map(p=>p.text||'').join('');
+      if(!responseText)throw new Error('Empty AI response.');
       const result=parseJSON(responseText);
-
-      if(!result.title || !Array.isArray(result.keywords)) {
-        throw new Error('Incomplete metadata.');
-      }
-
-      const keywords=[...new Set(
-        result.keywords
-          .map(k=>String(k).trim())
-          .filter(Boolean)
-      )].slice(0,Number(config.keywordCount));
-
-      return {
+      if(!result.title||!Array.isArray(result.keywords))throw new Error('Incomplete metadata.');
+      const keywords=[...new Set(result.keywords.map(k=>String(k).trim()).filter(Boolean))].slice(0,Number(config.keywordCount));
+      return{
         title:String(result.title).slice(0,250),
         description:String(result.description||'').slice(0,2500),
         keywords,
         category:String(result.category||'Other')
       };
-
-    } catch(error) {
-      if(error.name==='AbortError') throw error;
+    }catch(error){
+      if(error.name==='AbortError')throw error;
       lastError=error.message;
-
-      if(
-        error.message.includes('Incomplete') ||
-        error.message.includes('Empty AI') ||
-        error.message.includes('Invalid JSON')
-      ) throw error;
+      if(error.message.includes('Incomplete')||error.message.includes('Empty AI')||error.message.includes('Invalid JSON'))throw error;
     }
   }
-
   throw new Error(lastError);
 }
 
 /* GENERATION */
-
-async function processOne(item) {
+async function processOne(item){
   item.status='loading';
   item.error='';
   renderCard(item);
   updateStats();
-
   const controller=new AbortController();
   activeControllers.add(controller);
-
   const timeout=setTimeout(()=>controller.abort(),120000);
-
-  try {
+  try{
     const result=await generateMetadata(item,controller.signal);
-
     item.metadata=result;
     item.status='success';
     item.error='';
-
-  } catch(error) {
+  }catch(error){
     item.status='error';
     item.error=error.name==='AbortError'?'Stopped or timed out':error.message;
-
-  } finally {
+  }finally{
     clearTimeout(timeout);
     activeControllers.delete(controller);
-
-    await saveAsset(item).catch(error=>
-      notify('Could not save metadata: '+error.message,'error')
-    );
-
+    await saveAsset(item).catch(error=>notify('Could not save metadata: '+error.message,'error'));
     renderCard(item);
     updateStats();
   }
 }
-
-async function generateBatch() {
-  if(running) return;
-
-  if(!apiKeys.some(k=>k.value.trim())) {
+async function generateBatch(){
+  if(running)return;
+  if(!apiKeys.some(k=>k.value.trim())){
     notify('Add Gemini API Key in Settings.','error');
     openSettings();
     return;
   }
-
   const queue=assets.filter(item=>item.status!=='success');
-
-  if(!queue.length) {
-    notify('Nothing to generate.');
-    return;
-  }
-
+  if(!queue.length){notify('Nothing to generate.');return}
   running=true;
   stopRequested=false;
-
   $('generateBtn').disabled=true;
   $('stopBtn').disabled=false;
-
   let index=0;
-
-  async function worker() {
-    while(index<queue.length && !stopRequested) {
+  async function worker(){
+    while(index<queue.length&&!stopRequested){
       const item=queue[index++];
-
-      if(!item) break;
-
+      if(!item)break;
       await processOne(item);
     }
   }
-
-  try {
+  try{
     const workers=clamp(config.concurrency,1,8);
-
-    await Promise.all(
-      Array.from(
-        {length:Math.min(workers,queue.length)},
-        ()=>worker()
-      )
-    );
-  } finally {
+    await Promise.all(Array.from({length:Math.min(workers,queue.length)},()=>worker()));
+  }finally{
     running=false;
     activeControllers.clear();
-
     $('generateBtn').disabled=false;
     $('stopBtn').disabled=true;
-
     updateStats();
-
     notify(stopRequested?'Generation stopped.':'Generation finished.','ok');
   }
 }
-
-async function generateSingle(item) {
-  if(running) {
-    notify('Stop batch generation before retrying.');
-    return;
-  }
-
-  if(!apiKeys.some(k=>k.value.trim())) {
-    notify('Add Gemini API Key first.','error');
-    openSettings();
-    return;
-  }
-
+async function generateSingle(item){
+  if(running){notify('Stop batch generation before retrying.');return}
+  if(!apiKeys.some(k=>k.value.trim())){notify('Add Gemini API Key first.','error');openSettings();return}
   await processOne(item);
 }
-
-function stopBatch() {
+function stopBatch(){
   stopRequested=true;
   activeControllers.forEach(controller=>controller.abort());
   notify('Stopping active requests...');
 }
 
 /* GALLERY */
-
-function renderCard(item,index) {
+function renderCard(item,index){
   const card=document.createElement('article');
   card.className='image-card';
-
   const thumb=document.createElement('div');
   thumb.className='thumb';
-
   const img=document.createElement('img');
   img.src=createPreview(item);
   img.alt=item.name;
-
   const number=document.createElement('div');
   number.className='image-number';
   number.textContent='#'+(index+1);
-
   thumb.append(img,number);
-
   const content=document.createElement('div');
   content.className='card-content';
-
   const filename=document.createElement('div');
   filename.className='filename';
   filename.textContent=item.name;
-
   const status=document.createElement('div');
   status.className='status '+item.status;
-  status.textContent=
-    item.status==='success'?'✓ COMPLETED':
-    item.status==='loading'?'◷ PROCESSING':
-    item.status==='error'?'! FAILED':'○ PENDING';
-
+  status.textContent=item.status==='success'?'✓ COMPLETED':item.status==='loading'?'◷ PROCESSING':item.status==='error'?'! FAILED':'○ PENDING';
   content.append(filename,status);
-
-  if(item.error && item.status==='error') {
+  if(item.error&&item.status==='error'){
     const error=document.createElement('div');
     error.className='hint';
     error.textContent=item.error;
     content.append(error);
   }
-
   const meta=item.metadata||{};
-
-  function addField(label,value) {
+  function addField(label,value){
     const block=document.createElement('div');
     block.className='meta-block';
-
     const heading=document.createElement('div');
     heading.className='meta-label';
     heading.textContent=label;
-
     const text=document.createElement('div');
     text.className='meta-value';
     text.textContent=value||'Not generated yet';
-
     block.append(heading,text);
     content.append(block);
   }
-
   addField('TITLE',meta.title);
   addField('DESCRIPTION',meta.description);
   addField('CATEGORY',meta.category);
-
   const keywords=document.createElement('div');
   keywords.className='meta-block';
-
   const heading=document.createElement('div');
   heading.className='meta-label';
   heading.textContent='KEYWORDS';
-
   const list=document.createElement('div');
   list.className='keyword-list';
-
   (meta.keywords||[]).slice(0,35).forEach(word=>{
     const tag=document.createElement('span');
     tag.className='keyword';
     tag.textContent=word;
     list.append(tag);
   });
-
   keywords.append(heading,list);
   content.append(keywords);
-
   const buttons=document.createElement('div');
   buttons.className='card-buttons';
-
   const edit=document.createElement('button');
   edit.className='btn';
   edit.textContent='✎ Edit';
   edit.onclick=()=>openEditor(item.id);
-
   const retry=document.createElement('button');
   retry.className='btn red';
   retry.textContent='↻ Retry';
   retry.disabled=running;
   retry.onclick=()=>generateSingle(item);
-
   const del=document.createElement('button');
   del.className='btn danger';
   del.textContent='× Delete';
   del.disabled=running;
   del.onclick=()=>deleteOne(item.id);
-
   buttons.append(edit,retry,del);
   content.append(buttons);
-
   card.append(thumb,content);
-
   return card;
 }
-
-function renderAll() {
+function renderAll(){
   const gallery=$('gallery');
   gallery.replaceChildren();
-
   const search=$('searchInput').value.toLowerCase();
   const filter=$('filterSelect').value;
   const sort=$('sortSelect').value;
-
   let list=[...assets];
-
-  if(filter!=='all') {
-    list=list.filter(item=>item.status===filter);
-  }
-
-  if(search) {
-    list=list.filter(item=>{
-      const m=item.metadata||{};
-
-      return [
-        item.name,m.title,m.description,
-        ...(m.keywords||[])
-      ].join(' ').toLowerCase().includes(search);
-    });
-  }
-
-  if(sort==='newest') list.sort((a,b)=>b.created-a.created);
-  if(sort==='oldest') list.sort((a,b)=>a.created-b.created);
-  if(sort==='name') list.sort((a,b)=>a.name.localeCompare(b.name));
-
-  list.forEach((item,index)=>{
-    gallery.append(renderCard(item,index));
+  if(filter!=='all')list=list.filter(item=>item.status===filter);
+  if(search)list=list.filter(item=>{
+    const m=item.metadata||{};
+    return[item.name,m.title,m.description,...(m.keywords||[])].join(' ').toLowerCase().includes(search);
   });
-
+  if(sort==='newest')list.sort((a,b)=>b.created-a.created);
+  if(sort==='oldest')list.sort((a,b)=>a.created-b.created);
+  if(sort==='name')list.sort((a,b)=>a.name.localeCompare(b.name));
+  list.forEach((item,index)=>gallery.append(renderCard(item,index)));
   $('emptyState').style.display=list.length?'none':'block';
-
   updateStats();
 }
-
-function updateStats() {
+function updateStats(){
   const total=assets.length;
   const done=assets.filter(a=>a.status==='success').length;
   const failed=assets.filter(a=>a.status==='error').length;
   const pending=total-done-failed;
-
   $('totalStat').textContent=total;
   $('doneStat').textContent=done;
   $('failedStat').textContent=failed;
   $('pendingStat').textContent=pending;
-
   $('workspaceInfo').textContent=total+' images in your library';
-
   const percent=total?Math.round(done/total*100):0;
-
   $('progressFill').style.width=percent+'%';
   $('progressPercent').textContent=percent+'%';
   $('progressText').textContent=done+' of '+total+' completed';
 }
 
 /* EDITOR */
-
-function openEditor(idValue) {
+function openEditor(idValue){
   const item=assets.find(a=>a.id===idValue);
-  if(!item) return;
-
+  if(!item)return;
   editingId=idValue;
   const m=item.metadata||{};
-
   $('editTitle').value=m.title||'';
   $('editDescription').value=m.description||'';
   $('editKeywords').value=(m.keywords||[]).join(', ');
   $('editCategory').value=m.category||'';
-
   $('editModal').classList.add('show');
 }
-
-function closeEditor() {
+function closeEditor(){
   $('editModal').classList.remove('show');
   editingId=null;
 }
-
-async function saveEditor() {
+async function saveEditor(){
   const item=assets.find(a=>a.id===editingId);
-  if(!item) return;
-
+  if(!item)return;
   item.metadata={
     title:$('editTitle').value.trim(),
     description:$('editDescription').value.trim(),
-    keywords:[...new Set(
-      $('editKeywords').value.split(',')
-        .map(x=>x.trim()).filter(Boolean)
-    )],
+    keywords:[...new Set($('editKeywords').value.split(',').map(x=>x.trim()).filter(Boolean))],
     category:$('editCategory').value.trim()
   };
-
   item.status='success';
   item.error='';
-
   await saveAsset(item);
   closeEditor();
   renderAll();
-
   notify('Metadata saved.','ok');
 }
 
 /* DELETE */
-
-async function deleteOne(idValue) {
-  if(running) return;
-
+async function deleteOne(idValue){
+  if(running)return;
   const item=assets.find(a=>a.id===idValue);
-  if(!item) return;
-
-  if(!confirm('Delete this image and its metadata?')) return;
-
+  if(!item)return;
+  if(!confirm('Delete this image and its metadata?'))return;
   await removeAsset(idValue);
-
-  if(urls.has(idValue)) {
+  if(urls.has(idValue)){
     URL.revokeObjectURL(urls.get(idValue));
     urls.delete(idValue);
   }
-
   assets=assets.filter(a=>a.id!==idValue);
   renderAll();
 }
-
-async function clearLibrary() {
-  if(running) {
-    notify('Stop generation first.','error');
-    return;
-  }
-
-  if(!confirm('Permanently delete the entire image library?')) return;
-
+async function clearLibrary(){
+  if(running){notify('Stop generation first.','error');return}
+  if(!confirm('Permanently delete the entire image library?'))return;
   await transaction('readwrite',store=>store.clear());
-
   urls.forEach(url=>URL.revokeObjectURL(url));
   urls.clear();
-
   assets=[];
   renderAll();
-
   notify('Library cleared.','ok');
 }
 
 /* CSV EXPORT */
-
-function csvCell(value) {
-  return '"'+String(value??'').replace(/"/g,'""')+'"';
-}
-
-function exportCSV() {
+function csvCell(value){return'"'+String(value??'').replace(/"/g,'""')+'"'}
+function exportCSV(){
   const completed=assets.filter(a=>a.metadata);
-
-  if(!completed.length) {
-    notify('No generated metadata to export.','error');
-    return;
-  }
-
+  if(!completed.length){notify('No generated metadata to export.','error');return}
   const rows=[
     ['Filename','Title','Description','Keywords','Category'],
-    ...completed.map(item=>[
-      item.name,
-      item.metadata.title,
-      item.metadata.description,
-      (item.metadata.keywords||[]).join(', '),
-      item.metadata.category
-    ])
+    ...completed.map(item=>[item.name,item.metadata.title,item.metadata.description,(item.metadata.keywords||[]).join(', '),item.metadata.category])
   ];
-
-  const csv='\uFEFF'+rows.map(row=>
-    row.map(csvCell).join(',')
-  ).join('\r\n');
-
+  const csv='\uFEFF'+rows.map(row=>row.map(csvCell).join(',')).join('\r\n');
   const blob=new Blob([csv],{type:'text/csv;charset=utf-8'});
   const url=URL.createObjectURL(blob);
-
   const a=document.createElement('a');
   a.href=url;
   a.download='StockMeta_AI_Export.csv';
   a.click();
-
   setTimeout(()=>URL.revokeObjectURL(url),1500);
-
   notify('CSV exported successfully.','ok');
 }
 
 /* API TEST */
-
-async function testAPI() {
-  try {
+async function testAPI(){
+  try{
     $('apiStatus').textContent='Testing connection...';
-
     const key=nextKey();
-
-    const response=await fetch(
-      API_URL+encodeURIComponent(config.model)+':generateContent?key='+encodeURIComponent(key),
-      {
-        method:'POST',
-        headers:{'Content-Type':'application/json'},
-        body:JSON.stringify({
-          contents:[{
-            parts:[{text:'Reply with OK only.'}]
-          }]
-        })
-      }
-    );
-
+    const response=await fetch(API_URL+encodeURIComponent(config.model)+':generateContent?key='+encodeURIComponent(key),{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({contents:[{parts:[{text:'Reply with OK only.'}]}]})
+    });
     const data=await response.json();
-
-    if(!response.ok) {
-      throw new Error(data.error?.message||'API request failed.');
-    }
-
+    if(!response.ok)throw new Error(data.error?.message||'API request failed.');
     $('apiStatus').textContent='✓ API connected successfully.';
     notify('Gemini API test passed.','ok');
-
-  } catch(error) {
+  }catch(error){
     $('apiStatus').textContent='Error: '+error.message;
     notify(error.message,'error');
   }
 }
 
 /* EVENTS */
-
-function initializeEvents() {
-
+function initializeEvents(){
   $('settingsOpen').onclick=openSettings;
   $('heroSettings').onclick=openSettings;
   $('settingsClose').onclick=closeSettings;
   $('settingsCancel').onclick=closeSettings;
   $('overlay').onclick=closeSettings;
-
   $('settingsSave').onclick=saveConfig;
-
+  $('googleLoginBtn').onclick=()=>googleAccessToken?disconnectGoogle():connectGoogle();
+  $('driveSyncBtn').onclick=()=>syncSettingsToDrive().then(()=>notify('Drive sync complete.','ok')).catch(error=>notify(error.message,'error'));
   $('addKeyBtn').onclick=()=>addKey();
   $('testApiBtn').onclick=testAPI;
-
   $('uploadOpen').onclick=()=>$('fileInput').click();
   $('heroUpload').onclick=()=>$('fileInput').click();
   $('browseBtn').onclick=()=>$('fileInput').click();
-
-  $('dropArea').onclick=event=>{
-    if(!event.target.closest('button')) {
-      $('fileInput').click();
-    }
-  };
-
-  $('dropArea').ondragover=event=>{
-    event.preventDefault();
-    $('dropArea').classList.add('drag');
-  };
-
-  $('dropArea').ondragleave=()=>{
-    $('dropArea').classList.remove('drag');
-  };
-
+  $('dropArea').onclick=event=>{if(!event.target.closest('button'))$('fileInput').click()};
+  $('dropArea').ondragover=event=>{event.preventDefault();$('dropArea').classList.add('drag')};
+  $('dropArea').ondragleave=()=>{$('dropArea').classList.remove('drag')};
   $('dropArea').ondrop=event=>{
     event.preventDefault();
     $('dropArea').classList.remove('drag');
     uploadFiles(event.dataTransfer.files);
   };
-
-  $('fileInput').onchange=event=>{
-    uploadFiles(event.target.files);
-  };
-
+  $('fileInput').onchange=event=>uploadFiles(event.target.files);
   $('generateBtn').onclick=generateBatch;
   $('stopBtn').onclick=stopBatch;
   $('exportBtn').onclick=exportCSV;
   $('clearBtn').onclick=clearLibrary;
-
   $('searchInput').oninput=renderAll;
   $('filterSelect').onchange=renderAll;
   $('sortSelect').onchange=renderAll;
-
   $('editClose').onclick=closeEditor;
   $('editCancel').onclick=closeEditor;
   $('editSave').onclick=saveEditor;
-
-  $('editModal').onclick=event=>{
-    if(event.target===$('editModal')) closeEditor();
-  };
-
+  $('editModal').onclick=event=>{if(event.target===$('editModal'))closeEditor()};
   $('clearStorageBtn').onclick=clearLibrary;
-
   document.addEventListener('keydown',event=>{
-    if(event.key==='Escape') {
-      closeSettings();
-      closeEditor();
-    }
+    if(event.key==='Escape'){closeSettings();closeEditor()}
   });
 }
 
 /* START */
-
-async function startApp() {
+async function startApp(){
   loadConfig();
   initializeEvents();
-  loadApiKeys();
+  let savedKeys=[];
+  try{savedKeys=JSON.parse(localStorage.getItem('sm_api_keys')||'[]')}catch{}
+  if(Array.isArray(savedKeys)&&savedKeys.length)savedKeys.forEach(value=>addKey(String(value)));
+  else addKey();
   updateConnection();
-
-  try {
+  try{
     await loadLibrary();
     notify('StockMeta AI Studio ready.','ok');
-  } catch(error) {
-    notify('Database error: '+error.message,'error');
-  }
+  }catch(error){notify('Database error: '+error.message,'error')}
 }
-
 startApp();
-
 </script>
 </body>
 </html>
